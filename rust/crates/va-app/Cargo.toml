@@ -1,0 +1,29 @@
+[package]
+name = "va-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "voice-assistant"
+path = "src/main.rs"
+
+[dependencies]
+va-core.workspace = true
+va-os-win.workspace = true
+va-audio-asr.workspace = true
+va-gamepad.workspace = true
+va-plugin-steam.workspace = true
+crossbeam-channel.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+slint.workspace = true
+windows.workspace = true
+windows-core.workspace = true
+
+[build-dependencies]
+slint-build.workspace = true
+
+[lints]
+workspace = true

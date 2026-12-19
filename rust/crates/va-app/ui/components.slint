@@ -1,0 +1,370 @@
+// Material Design 3 dark adaptive tokens and reusable components for the Voice Assistant dashboard.
+
+export global Md3Palette {
+    out property <color> bg: #111318;
+    out property <color> surface: #181B22;
+    out property <color> surface-container: #20242D;
+    out property <color> surface-container-high: #2A303C;
+    out property <color> outline: #495060;
+    out property <color> outline-variant: #2D3340;
+    out property <color> on-surface: #E4E7F0;
+    out property <color> on-surface-variant: #9AA2B5;
+    out property <color> primary: #8AB4F8;
+    out property <color> primary-hover: #A6C6FA;
+    out property <color> primary-container: #1A355E;
+    out property <color> on-primary: #062E6F;
+    out property <color> on-primary-container: #D3E3FD;
+    out property <color> wake: #4DB6AC;
+    out property <color> wake-container: #0E3B36;
+    out property <color> on-wake-container: #B2DFDB;
+    out property <color> confirm: #FBBF24;
+    out property <color> confirm-container: #3D2A07;
+    out property <color> on-confirm-container: #FEF3C7;
+    out property <color> error: #F28B82;
+    out property <color> error-container: #491714;
+    out property <color> on-error-container: #FAD2CF;
+    out property <color> disabled-bg: #252933;
+    out property <color> disabled-fg: #636B7E;
+}
+
+export component Md3Card inherits Rectangle {
+    in property <color> card-bg: Md3Palette.surface;
+    in property <color> card-border: Md3Palette.outline-variant;
+    border-radius: 16px;
+    background: card-bg;
+    border-width: 1px;
+    border-color: card-border;
+}
+
+export component Md3Badge inherits Rectangle {
+    in property <string> label;
+    in property <color> bg-color: Md3Palette.primary-container;
+    in property <color> text-color: Md3Palette.on-primary-container;
+    in property <color> dot-color: transparent;
+    in property <bool> show-dot: false;
+
+    height: 26px;
+    border-radius: 13px;
+    background: bg-color;
+
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        spacing: 6px;
+        alignment: center;
+
+        if show-dot: Rectangle {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            background: dot-color;
+            y: (parent.height - self.height) / 2;
+        }
+
+        Text {
+            text: label;
+            color: text-color;
+            font-size: 12px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component Md3Button inherits Rectangle {
+    in property <string> label;
+    in property <bool> enabled: true;
+    // variant: "primary" | "tonal" | "outlined" | "danger" | "confirm"
+    in property <string> variant: "primary";
+    in property <length> min-btn-width: 76px;
+    callback clicked();
+
+    height: 36px;
+    min-width: min-btn-width;
+    border-radius: 18px;
+    border-width: variant == "outlined" ? 1px : 0px;
+    border-color: enabled ? Md3Palette.outline : Md3Palette.outline-variant;
+    background: !enabled
+        ? Md3Palette.disabled-bg
+        : variant == "primary"
+            ? (ta.pressed ? #73A3F5 : ta.has-hover ? Md3Palette.primary-hover : Md3Palette.primary)
+        : variant == "danger"
+            ? (ta.pressed ? #C5221F : ta.has-hover ? #EA4335 : #D93025)
+        : variant == "confirm"
+            ? (ta.pressed ? #D97706 : ta.has-hover ? #F59E0B : #E59A08)
+        : variant == "outlined"
+            ? (ta.pressed ? Md3Palette.surface-container-high : ta.has-hover ? Md3Palette.surface-container : transparent)
+            : (ta.pressed ? #26487D : ta.has-hover ? #223E6E : Md3Palette.primary-container);
+
+    Text {
+        width: 100%;
+        height: 100%;
+        text: label;
+        color: !enabled
+            ? Md3Palette.disabled-fg
+            : variant == "primary"
+                ? Md3Palette.on-primary
+            : variant == "danger"
+                ? #FFFFFF
+            : variant == "confirm"
+                ? #1A1200
+            : variant == "outlined"
+                ? Md3Palette.on-surface
+                : Md3Palette.on-primary-container;
+        font-size: 13px;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component Md3SmallButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> enabled: true;
+    in property <string> variant: "tonal";
+    callback clicked();
+
+    height: 28px;
+    border-radius: 14px;
+    border-width: variant == "outlined" ? 1px : 0px;
+    border-color: Md3Palette.outline;
+    background: !enabled
+        ? Md3Palette.disabled-bg
+        : variant == "primary"
+            ? (ta.has-hover ? Md3Palette.primary-hover : Md3Palette.primary)
+        : variant == "danger"
+            ? (ta.has-hover ? #5F1E1A : Md3Palette.error-container)
+        : variant == "outlined"
+            ? (ta.has-hover ? Md3Palette.surface-container-high : transparent)
+            : (ta.has-hover ? #25467A : Md3Palette.primary-container);
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        alignment: center;
+
+        Text {
+            text: label;
+            color: !enabled
+                ? Md3Palette.disabled-fg
+                : variant == "primary"
+                    ? Md3Palette.on-primary
+                : variant == "danger"
+                    ? Md3Palette.on-error-container
+                : variant == "outlined"
+                    ? Md3Palette.on-surface
+                    : Md3Palette.on-primary-container;
+            font-size: 12px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component Md3Chip inherits Rectangle {
+    in property <string> label;
+    in property <bool> selected: false;
+    in property <bool> enabled: true;
+    callback clicked();
+
+    height: 32px;
+    border-radius: 16px;
+    border-width: 1px;
+    border-color: selected ? Md3Palette.primary : Md3Palette.outline-variant;
+    background: !enabled
+        ? Md3Palette.disabled-bg
+        : selected
+            ? Md3Palette.primary-container
+            : (ta.has-hover ? Md3Palette.surface-container-high : Md3Palette.surface-container);
+
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 14px;
+        alignment: center;
+
+        Text {
+            text: label;
+            color: !enabled
+                ? Md3Palette.disabled-fg
+                : selected
+                    ? Md3Palette.on-primary-container
+                    : Md3Palette.on-surface;
+            font-size: 12px;
+            font-weight: selected ? 700 : 500;
+            vertical-alignment: center;
+        }
+    }
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component Md3Switch inherits Rectangle {
+    in property <bool> checked: false;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+
+    width: 48px;
+    height: 28px;
+    border-radius: 14px;
+    border-width: checked ? 0px : 1px;
+    border-color: enabled ? Md3Palette.outline : Md3Palette.outline-variant;
+    background: !enabled
+        ? Md3Palette.disabled-bg
+        : checked
+            ? Md3Palette.primary
+            : Md3Palette.surface-container-high;
+
+    animate background { duration: 140ms; }
+
+    Rectangle {
+        width: checked ? 20px : 16px;
+        height: checked ? 20px : 16px;
+        border-radius: self.height / 2;
+        x: checked ? parent.width - self.width - 4px : 5px;
+        y: (parent.height - self.height) / 2;
+        background: !enabled
+            ? Md3Palette.disabled-fg
+            : checked
+                ? Md3Palette.on-primary
+                : Md3Palette.on-surface-variant;
+
+        animate x { duration: 140ms; }
+    }
+
+    TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => {
+            root.toggled(!root.checked);
+        }
+    }
+}
+
+export component Md3NavItem inherits Rectangle {
+    in property <string> label;
+    in property <string> icon-glyph;
+    in property <bool> active: false;
+    callback clicked();
+
+    height: 44px;
+    border-radius: 22px;
+    background: active
+        ? Md3Palette.primary-container
+        : (ta.has-hover ? Md3Palette.surface-container-high : transparent);
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 14px;
+        spacing: 10px;
+        alignment: start;
+
+        Text {
+            text: icon-glyph;
+            color: active ? Md3Palette.on-primary-container : Md3Palette.on-surface-variant;
+            font-size: 14px;
+            font-weight: 700;
+            vertical-alignment: center;
+            width: 18px;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: label;
+            color: active ? Md3Palette.on-primary-container : Md3Palette.on-surface;
+            font-size: 13px;
+            font-weight: active ? 700 : 500;
+            vertical-alignment: center;
+        }
+    }
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component Md3TextField inherits Rectangle {
+    in-out property <string> text;
+    in property <string> placeholder;
+    callback accepted(string);
+    callback edited(string);
+
+    height: 38px;
+    border-radius: 12px;
+    background: Md3Palette.surface-container;
+    border-width: input.has-focus ? 1.5px : 1px;
+    border-color: input.has-focus ? Md3Palette.primary : Md3Palette.outline-variant;
+
+    if text == "": Text {
+        x: 12px;
+        width: parent.width - 24px;
+        height: parent.height;
+        text: placeholder;
+        color: Md3Palette.on-surface-variant;
+        font-size: 13px;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+
+    input := TextInput {
+        x: 12px;
+        width: parent.width - 24px;
+        height: parent.height;
+        text <=> root.text;
+        color: Md3Palette.on-surface;
+        selection-background-color: Md3Palette.primary-container;
+        selection-foreground-color: Md3Palette.on-primary-container;
+        font-size: 13px;
+        vertical-alignment: center;
+        single-line: true;
+        accepted => { root.accepted(self.text); }
+        edited => { root.edited(self.text); }
+    }
+}
+
+export component Md3MetricTile inherits Rectangle {
+    in property <string> label;
+    in property <string> value;
+    in property <color> accent: Md3Palette.primary;
+
+    min-height: 58px;
+    border-radius: 12px;
+    background: Md3Palette.surface-container;
+    border-width: 1px;
+    border-color: Md3Palette.outline-variant;
+
+    VerticalLayout {
+        padding: 10px;
+        spacing: 2px;
+        alignment: center;
+
+        Text {
+            text: label;
+            color: Md3Palette.on-surface-variant;
+            font-size: 11px;
+        }
+
+        Text {
+            text: value;
+            color: accent;
+            font-size: 15px;
+            font-weight: 700;
+        }
+    }
+}

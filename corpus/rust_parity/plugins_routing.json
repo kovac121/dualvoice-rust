@@ -1,0 +1,962 @@
+{
+  "schema_version": 1,
+  "sample_contexts": [
+    {
+      "name": "desktop",
+      "context": {
+        "exe_name": "explorer.exe",
+        "title": "Desktop",
+        "tags": [
+          "steam:installed"
+        ]
+      }
+    },
+    {
+      "name": "big_picture",
+      "context": {
+        "exe_name": "steamwebhelper.exe",
+        "title": "Steam 大屏模式",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:big_picture"
+        ]
+      }
+    },
+    {
+      "name": "in_game",
+      "context": {
+        "exe_name": "eldenring.exe",
+        "title": "ELDEN RING",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:in_game"
+        ]
+      }
+    }
+  ],
+  "when_cases": [
+    {
+      "name": "global",
+      "when": {
+        "global": true
+      },
+      "specificity": 0,
+      "matches": {
+        "desktop": true,
+        "big_picture": true,
+        "in_game": true
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": true,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": true,
+        "tags_all_2": true,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": true,
+        "fullscreen_false": true
+      }
+    },
+    {
+      "name": "tags_none_only",
+      "when": {
+        "tags_none": [
+          "steam:in_game"
+        ]
+      },
+      "specificity": 5,
+      "matches": {
+        "desktop": true,
+        "big_picture": true,
+        "in_game": false
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": true,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": true,
+        "tags_all_2": false,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": true,
+        "fullscreen_false": true
+      }
+    },
+    {
+      "name": "tags_all_1",
+      "when": {
+        "tags_all": [
+          "steam:installed"
+        ]
+      },
+      "specificity": 30,
+      "matches": {
+        "desktop": true,
+        "big_picture": true,
+        "in_game": true
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": true,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": true,
+        "tags_all_2": true,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": true,
+        "fullscreen_false": true
+      }
+    },
+    {
+      "name": "tags_all_1_tags_none",
+      "when": {
+        "tags_all": [
+          "steam:installed"
+        ],
+        "tags_none": [
+          "steam:big_picture",
+          "steam:in_game"
+        ]
+      },
+      "specificity": 30,
+      "matches": {
+        "desktop": true,
+        "big_picture": false,
+        "in_game": false
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": true,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": true,
+        "tags_all_2": false,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": true,
+        "fullscreen_false": true
+      }
+    },
+    {
+      "name": "tags_all_2",
+      "when": {
+        "tags_all": [
+          "steam:installed",
+          "steam:in_game"
+        ]
+      },
+      "specificity": 60,
+      "matches": {
+        "desktop": false,
+        "big_picture": false,
+        "in_game": true
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": false,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": false,
+        "tags_all_2": true,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": true,
+        "fullscreen_false": true
+      }
+    },
+    {
+      "name": "tags_any",
+      "when": {
+        "tags_any": [
+          "steam:big_picture",
+          "steam:in_game"
+        ]
+      },
+      "specificity": 20,
+      "matches": {
+        "desktop": false,
+        "big_picture": true,
+        "in_game": true
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": true,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": true,
+        "tags_all_2": true,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": true,
+        "fullscreen_false": true
+      }
+    },
+    {
+      "name": "exe_and_title",
+      "when": {
+        "exe_in": [
+          "steamwebhelper.exe"
+        ],
+        "title_regex": "大屏"
+      },
+      "specificity": 45,
+      "matches": {
+        "desktop": false,
+        "big_picture": true,
+        "in_game": false
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": true,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": true,
+        "tags_all_2": true,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": true,
+        "fullscreen_false": true
+      }
+    },
+    {
+      "name": "fullscreen_true",
+      "when": {
+        "fullscreen": true
+      },
+      "specificity": 10,
+      "matches": {
+        "desktop": false,
+        "big_picture": true,
+        "in_game": true
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": true,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": true,
+        "tags_all_2": true,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": true,
+        "fullscreen_false": false
+      }
+    },
+    {
+      "name": "fullscreen_false",
+      "when": {
+        "fullscreen": false
+      },
+      "specificity": 10,
+      "matches": {
+        "desktop": true,
+        "big_picture": false,
+        "in_game": false
+      },
+      "compatible_with": {
+        "global": true,
+        "tags_none_only": true,
+        "tags_all_1": true,
+        "tags_all_1_tags_none": true,
+        "tags_all_2": true,
+        "tags_any": true,
+        "exe_and_title": true,
+        "fullscreen_true": false,
+        "fullscreen_false": true
+      }
+    }
+  ],
+  "routing_cases": [
+    {
+      "name": "core_system:音量调大三格",
+      "utterance": "帮我把声音调大三格",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "volume_up",
+        "slots": {
+          "delta": 3
+        },
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "volume",
+          "volume_sign": 1
+        }
+      }
+    },
+    {
+      "name": "core_system:音量调小默认一格",
+      "utterance": "声音调小一点",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "volume_down",
+        "slots": {
+          "delta": 1
+        },
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "volume",
+          "volume_sign": -1
+        }
+      }
+    },
+    {
+      "name": "core_system:切歌映射到下一首",
+      "utterance": "帮我切歌",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "media_next",
+        "slots": {},
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "media",
+          "fixed_slots": {
+            "action": "next"
+          }
+        }
+      }
+    },
+    {
+      "name": "core_system:暂停播放",
+      "utterance": "暂停",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "media_pause",
+        "slots": {},
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "media",
+          "fixed_slots": {
+            "action": "pause"
+          }
+        }
+      }
+    },
+    {
+      "name": "core_system:打开桌面应用或Steam游戏",
+      "utterance": "打开黑神话悟空",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "launch_app",
+        "slots": {
+          "app": "黑神话悟空"
+        },
+        "specificity": 0,
+        "has_wildcard": true,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "launch_app"
+        }
+      }
+    },
+    {
+      "name": "core_system:切换窗口",
+      "utterance": "切到记事本",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "activate",
+        "slots": {
+          "app": "记事本"
+        },
+        "specificity": 0,
+        "has_wildcard": true,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "activate"
+        }
+      }
+    },
+    {
+      "name": "steam:桌面打开Steam大屏模式优先于通用打开应用",
+      "utterance": "帮我打开大屏模式",
+      "context": {
+        "exe_name": "explorer.exe",
+        "tags": [
+          "steam:installed"
+        ]
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "open_big_picture",
+        "slots": {},
+        "specificity": 30,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "正在打开 Steam 大屏模式",
+        "risk": "low",
+        "primitive": null
+      }
+    },
+    {
+      "name": "steam:大屏模式下退出大屏",
+      "utterance": "退出大屏模式",
+      "context": {
+        "exe_name": "steamwebhelper.exe",
+        "title": "Steam 大屏模式",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:big_picture"
+        ]
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "exit_big_picture",
+        "slots": {},
+        "specificity": 30,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "正在退出 Steam 大屏模式",
+        "risk": "low",
+        "primitive": null
+      }
+    },
+    {
+      "name": "steam:大屏模式下语音返回",
+      "utterance": "返回",
+      "context": {
+        "exe_name": "steamwebhelper.exe",
+        "title": "Steam 大屏模式",
+        "tags": [
+          "steam:installed",
+          "steam:big_picture"
+        ]
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "nav_back",
+        "slots": {},
+        "specificity": 30,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "已返回",
+        "risk": "low",
+        "primitive": {
+          "send_keys": [
+            "esc"
+          ],
+          "scancode": true
+        }
+      }
+    },
+    {
+      "name": "steam:大屏外说返回不误触发Steam返回",
+      "utterance": "返回",
+      "context": {
+        "exe_name": "explorer.exe",
+        "tags": [
+          "steam:installed"
+        ]
+      },
+      "expected": {
+        "matched": false
+      }
+    },
+    {
+      "name": "steam:玩一下游戏通过统一软件列表启动",
+      "utterance": "玩一下艾尔登法环",
+      "context": {
+        "exe_name": "explorer.exe",
+        "tags": [
+          "steam:installed"
+        ]
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "launch_game",
+        "slots": {
+          "app": "艾尔登法环"
+        },
+        "specificity": 30,
+        "has_wildcard": true,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "launch_app"
+        }
+      }
+    },
+    {
+      "name": "steam:游戏内截图命中",
+      "utterance": "帮我截个图",
+      "context": {
+        "exe_name": "eldenring.exe",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:in_game"
+        ],
+        "facts": {
+          "steam.running_game": "ELDEN RING"
+        }
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "screenshot",
+        "slots": {},
+        "specificity": 30,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "已截图",
+        "risk": "low",
+        "primitive": null
+      }
+    },
+    {
+      "name": "steam:桌面说截图不触发Steam游戏截图",
+      "utterance": "帮我截个图",
+      "context": {
+        "exe_name": "explorer.exe",
+        "tags": [
+          "steam:installed"
+        ]
+      },
+      "expected": {
+        "matched": false
+      }
+    },
+    {
+      "name": "steam:游戏内关闭游戏触发高危二次确认",
+      "utterance": "关闭当前游戏",
+      "context": {
+        "exe_name": "eldenring.exe",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:in_game"
+        ],
+        "facts": {
+          "steam.running_game": "ELDEN RING"
+        }
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "close_game",
+        "slots": {},
+        "specificity": 30,
+        "has_wildcard": false,
+        "confirm": true,
+        "confirm_prompt": "确认关闭当前游戏《ELDEN RING》吗？请说确认或取消",
+        "receipt": "已发送关闭游戏请求",
+        "risk": "high",
+        "primitive": null
+      }
+    },
+    {
+      "name": "steam:游戏内按中文游戏名关闭游戏触发二次确认",
+      "utterance": "关闭鲁特里一家死了",
+      "context": {
+        "exe_name": "roottrees.exe",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:in_game"
+        ],
+        "facts": {
+          "steam.running_game": "鲁特里一家死了",
+          "steam.running_game_aliases": "鲁特里一家死了|The Roottrees are Dead"
+        }
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "close_game",
+        "slots": {
+          "game": "鲁特里一家死了"
+        },
+        "specificity": 30,
+        "has_wildcard": true,
+        "confirm": true,
+        "confirm_prompt": "确认关闭当前游戏《鲁特里一家死了》吗？请说确认或取消",
+        "receipt": "已发送关闭游戏请求",
+        "risk": "high",
+        "primitive": null
+      }
+    },
+    {
+      "name": "steam:游戏内说关闭无关软件不误触发关游戏",
+      "utterance": "关闭微信",
+      "context": {
+        "exe_name": "roottrees.exe",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:in_game"
+        ],
+        "facts": {
+          "steam.running_game": "鲁特里一家死了",
+          "steam.running_game_aliases": "鲁特里一家死了|The Roottrees are Dead"
+        }
+      },
+      "expected": {
+        "matched": false
+      }
+    },
+    {
+      "name": "steam:桌面说关闭游戏不触发Steam关游戏",
+      "utterance": "关闭游戏",
+      "context": {
+        "exe_name": "explorer.exe",
+        "tags": [
+          "steam:installed"
+        ]
+      },
+      "expected": {
+        "matched": false
+      }
+    },
+    {
+      "name": "extra:volume_up_chinese_two",
+      "utterance": "请把音量调大两格",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "volume_up",
+        "slots": {
+          "delta": 2
+        },
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "volume",
+          "volume_sign": 1
+        }
+      }
+    },
+    {
+      "name": "extra:volume_up_arabic_ten",
+      "utterance": "声音调高10格",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "volume_up",
+        "slots": {
+          "delta": 10
+        },
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "volume",
+          "volume_sign": 1
+        }
+      }
+    },
+    {
+      "name": "extra:volume_up_out_of_range",
+      "utterance": "音量调大99格",
+      "context": {},
+      "expected": {
+        "matched": false
+      }
+    },
+    {
+      "name": "extra:volume_up_louder_phrase",
+      "utterance": "麻烦大声一点",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "volume_up",
+        "slots": {
+          "delta": 1
+        },
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "volume",
+          "volume_sign": 1
+        }
+      }
+    },
+    {
+      "name": "extra:volume_down_softer_phrase",
+      "utterance": "轻一些",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "volume_down",
+        "slots": {
+          "delta": 1
+        },
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "volume",
+          "volume_sign": -1
+        }
+      }
+    },
+    {
+      "name": "extra:media_play",
+      "utterance": "继续播放",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "media_play",
+        "slots": {},
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "media",
+          "fixed_slots": {
+            "action": "play"
+          }
+        }
+      }
+    },
+    {
+      "name": "extra:media_previous",
+      "utterance": "上一曲",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "media_previous",
+        "slots": {},
+        "specificity": 0,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "media",
+          "fixed_slots": {
+            "action": "previous"
+          }
+        }
+      }
+    },
+    {
+      "name": "extra:launch_app_with_filler_nage",
+      "utterance": "帮我打开那个微信",
+      "context": {},
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "launch_app",
+        "slots": {
+          "app": "微信"
+        },
+        "specificity": 0,
+        "has_wildcard": true,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "launch_app"
+        }
+      }
+    },
+    {
+      "name": "extra:open_big_picture_when_already_in_big_picture_falls_to_launch_app",
+      "utterance": "帮我打开大屏模式",
+      "context": {
+        "exe_name": "steamwebhelper.exe",
+        "title": "Steam 大屏模式",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:big_picture"
+        ]
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "core_system",
+        "action_id": "launch_app",
+        "slots": {
+          "app": "大屏模式"
+        },
+        "specificity": 0,
+        "has_wildcard": true,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "操作已完成",
+        "risk": "low",
+        "primitive": {
+          "core_tool": "launch_app"
+        }
+      }
+    },
+    {
+      "name": "extra:nav_confirm_in_big_picture",
+      "utterance": "确定",
+      "context": {
+        "exe_name": "steamwebhelper.exe",
+        "title": "Steam 大屏模式",
+        "tags": [
+          "steam:installed",
+          "steam:big_picture"
+        ]
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "nav_confirm",
+        "slots": {},
+        "specificity": 30,
+        "has_wildcard": false,
+        "confirm": false,
+        "confirm_prompt": "",
+        "receipt": "已确认",
+        "risk": "low",
+        "primitive": {
+          "send_keys": [
+            "enter"
+          ],
+          "scancode": true
+        }
+      }
+    },
+    {
+      "name": "extra:nav_confirm_on_desktop_unmatched",
+      "utterance": "确定",
+      "context": {
+        "exe_name": "explorer.exe",
+        "tags": [
+          "steam:installed"
+        ]
+      },
+      "expected": {
+        "matched": false
+      }
+    },
+    {
+      "name": "extra:launch_game_blocked_while_in_game",
+      "utterance": "玩一下黑神话",
+      "context": {
+        "exe_name": "eldenring.exe",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:in_game"
+        ]
+      },
+      "expected": {
+        "matched": false
+      }
+    },
+    {
+      "name": "extra:close_game_english_alias",
+      "utterance": "退出The Roottrees are Dead",
+      "context": {
+        "exe_name": "roottrees.exe",
+        "is_fullscreen": true,
+        "tags": [
+          "steam:installed",
+          "steam:in_game"
+        ],
+        "facts": {
+          "steam.running_game": "鲁特里一家死了",
+          "steam.running_game_aliases": "鲁特里一家死了|The Roottrees are Dead"
+        }
+      },
+      "expected": {
+        "matched": true,
+        "plugin_id": "steam",
+        "action_id": "close_game",
+        "slots": {
+          "game": "The Roottrees are Dead"
+        },
+        "specificity": 30,
+        "has_wildcard": true,
+        "confirm": true,
+        "confirm_prompt": "确认关闭当前游戏《鲁特里一家死了》吗？请说确认或取消",
+        "receipt": "已发送关闭游戏请求",
+        "risk": "high",
+        "primitive": null
+      }
+    },
+    {
+      "name": "extra:unmatched_nonsense",
+      "utterance": "今天天气怎么样",
+      "context": {
+        "exe_name": "explorer.exe",
+        "tags": [
+          "steam:installed"
+        ]
+      },
+      "expected": {
+        "matched": false
+      }
+    }
+  ],
+  "builtin_conflicts": [],
+  "synthetic_conflicts_count": 1,
+  "builtin_validation": {
+    "core_system": [],
+    "steam": []
+  }
+}

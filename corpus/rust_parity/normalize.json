@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "normalize_cases": [
+    {
+      "input": "帮我打开浏览器",
+      "expected": "打开浏览器",
+      "source": "golden.jsonl"
+    },
+    {
+      "input": "音量调大三格",
+      "expected": "音量调大3格",
+      "source": "golden.jsonl"
+    },
+    {
+      "input": "",
+      "expected": "",
+      "source": "boundaries"
+    },
+    {
+      "input": "那个 帮我打开ＡＢＣ",
+      "expected": "打开ABC",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开帮我助手",
+      "expected": "打开帮我助手",
+      "source": "boundaries"
+    },
+    {
+      "input": "帮我助手",
+      "expected": "帮我助手",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开三国志",
+      "expected": "打开三国志",
+      "source": "boundaries"
+    },
+    {
+      "input": "三格",
+      "expected": "三格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调大负三格",
+      "expected": "音量调大负三格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调大三点五格",
+      "expected": "音量调大三点五格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调小二十三格",
+      "expected": "音量调小23格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调大十格",
+      "expected": "音量调大10格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调小二十格",
+      "expected": "音量调小20格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调大一格",
+      "expected": "音量调大1格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调大零格",
+      "expected": "音量调大0格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调大九十九格",
+      "expected": "音量调大99格",
+      "source": "boundaries"
+    },
+    {
+      "input": "音量调大一百格",
+      "expected": "音量调大一百格",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开小破站",
+      "expected": "打开小破站",
+      "source": "boundaries"
+    },
+    {
+      "input": "呃退出游戏",
+      "expected": "退出游戏",
+      "source": "boundaries"
+    },
+    {
+      "input": "呃，帮我退出游戏吧",
+      "expected": "退出游戏",
+      "source": "boundaries"
+    },
+    {
+      "input": "嗯打开记事本吧",
+      "expected": "打开记事本",
+      "source": "boundaries"
+    },
+    {
+      "input": "啊那个打开一下时之笛啊",
+      "expected": "打开时之笛",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开呃Steam吧",
+      "expected": "打开Steam",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开百度贴吧",
+      "expected": "打开百度贴吧",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开唱吧",
+      "expected": "打开唱吧",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开网吧",
+      "expected": "打开网吧",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开酒吧",
+      "expected": "打开酒吧",
+      "source": "boundaries"
+    },
+    {
+      "input": "嗯，音量调大两格呀",
+      "expected": "音量调大2格",
+      "source": "boundaries"
+    },
+    {
+      "input": "哎暂停一下吧！",
+      "expected": "暂停一下",
+      "source": "boundaries"
+    },
+    {
+      "input": "幫我打開瀏覽器",
+      "expected": "打开浏览器",
+      "source": "boundaries"
+    },
+    {
+      "input": "請幫我啟動記事本吧！",
+      "expected": "启动记事本",
+      "source": "boundaries"
+    },
+    {
+      "input": "麻烦给我打开一下那个　微信呀。。。",
+      "expected": "打开微信",
+      "source": "boundaries"
+    },
+    {
+      "input": "呃，嗯，请帮我切到浏览器哈",
+      "expected": "切到浏览器",
+      "source": "boundaries"
+    },
+    {
+      "input": "打开一下",
+      "expected": "打开一下",
+      "source": "boundaries"
+    },
+    {
+      "input": "吧",
+      "expected": "吧",
+      "source": "boundaries"
+    },
+    {
+      "input": "！！！",
+      "expected": "!!!",
+      "source": "boundaries"
+    },
+    {
+      "input": "关闭当前游戏啦",
+      "expected": "关闭当前游戏",
+      "source": "boundaries"
+    },
+    {
+      "input": "嗯，帮我截个图哦",
+      "expected": "截个图",
+      "source": "boundaries"
+    },
+    {
+      "input": "那个玩一下黑神话悟空吧",
+      "expected": "玩一下黑神话悟空",
+      "source": "boundaries"
+    }
+  ],
+  "alias_cases": [
+    {
+      "input": "帮我打开小破站",
+      "aliases": {
+        "小破站": "B站"
+      },
+      "expected": "打开B站"
+    },
+    {
+      "input": "启动小破站吧",
+      "aliases": {
+        "小破站": "B站"
+      },
+      "expected": "启动B站"
+    },
+    {
+      "input": "打开微信",
+      "aliases": {
+        "小破站": "B站"
+      },
+      "expected": "打开微信"
+    },
+    {
+      "input": "打开小破站视频",
+      "aliases": {
+        "小破站": "B站"
+      },
+      "expected": "打开小破站视频"
+    },
+    {
+      "input": "帮我打开  小破站 ",
+      "aliases": {
+        "小破站": "B站"
+      },
+      "expected": "打开B站"
+    }
+  ],
+  "alias_error_cases": [
+    {
+      "name": "chained",
+      "input": "打开a",
+      "aliases": {
+        "a": "b",
+        "b": "c"
+      },
+      "error": "chained aliases are unsupported"
+    },
+    {
+      "name": "empty_key",
+      "input": "打开a",
+      "aliases": {
+        "": "b"
+      },
+      "error": "aliases must contain nonempty strings"
+    },
+    {
+      "name": "empty_val",
+      "input": "打开a",
+      "aliases": {
+        "a": ""
+      },
+      "error": "aliases must contain nonempty strings"
+    },
+    {
+      "name": "untrimmed_key",
+      "input": "打开a",
+      "aliases": {
+        " a ": "b"
+      },
+      "error": "aliases must use normalized width and spacing"
+    },
+    {
+      "name": "fullwidth_key",
+      "input": "打开a",
+      "aliases": {
+        "Ａ": "A"
+      },
+      "error": "aliases must use normalized width and spacing"
+    },
+    {
+      "name": "traditional_key",
+      "input": "打开浏览器",
+      "aliases": {
+        "瀏覽器": "浏览器"
+      },
+      "error": "aliases must use simplified Chinese"
+    }
+  ],
+  "reply_cases": [
+    {
+      "input": "",
+      "stripped": "",
+      "is_confirm": false,
+      "is_cancel": false
+    },
+    {
+      "input": "确认",
+      "stripped": "确认",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "呃确认",
+      "stripped": "确认",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "嗯好的呀",
+      "stripped": "好的",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "确认吧",
+      "stripped": "确认",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "好吧",
+      "stripped": "好",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "是的啊",
+      "stripped": "是的",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "对哦！",
+      "stripped": "对",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "执行啦",
+      "stripped": "执行",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "关闭",
+      "stripped": "关闭",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "关掉吧",
+      "stripped": "关掉",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "取消",
+      "stripped": "取消",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "呃取消",
+      "stripped": "取消",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "算了吧",
+      "stripped": "算了",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "嗯不要啊",
+      "stripped": "不要",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "不关了啦",
+      "stripped": "不关了",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "不用了呀",
+      "stripped": "不用了",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "停止",
+      "stripped": "停止",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "不执行",
+      "stripped": "不执行",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "否",
+      "stripped": "否",
+      "is_confirm": false,
+      "is_cancel": true
+    },
+    {
+      "input": "呃那个，确认吧！",
+      "stripped": "确认",
+      "is_confirm": true,
+      "is_cancel": false
+    },
+    {
+      "input": "打开记事本",
+      "stripped": "打开记事本",
+      "is_confirm": false,
+      "is_cancel": false
+    },
+    {
+      "input": "第三个",
+      "stripped": "第三个",
+      "is_confirm": false,
+      "is_cancel": false
+    },
+    {
+      "input": "啊",
+      "stripped": "啊",
+      "is_confirm": false,
+      "is_cancel": false
+    }
+  ]
+}

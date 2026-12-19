@@ -1,0 +1,160 @@
+schema_version: 1
+id: core_system
+name: 系统基础控制
+description: 全局应用启动、窗口切换、独立进程音量、媒体、截图、提醒关机与复合口令（L1 声明式插件）
+kind: l1
+actions:
+  launch_app:
+    risk: low
+    slots:
+      app:
+        type: text
+        required: true
+    primitive:
+      core_tool: launch_app
+    receipt: 操作已完成
+  activate:
+    risk: low
+    slots:
+      app:
+        type: text
+        required: true
+    primitive:
+      core_tool: activate
+    receipt: 操作已完成
+  volume_up:
+    risk: low
+    slots:
+      delta:
+        type: int_range
+        min: 1
+        max: 10
+        required: false
+        default: 1
+    primitive:
+      core_tool: volume
+      volume_sign: 1
+    receipt: 操作已完成
+  volume_down:
+    risk: low
+    slots:
+      delta:
+        type: int_range
+        min: 1
+        max: 10
+        required: false
+        default: 1
+    primitive:
+      core_tool: volume
+      volume_sign: -1
+    receipt: 操作已完成
+  app_volume_up:
+    risk: low
+    slots:
+      target:
+        type: enum
+        values: [game, music, browser, chat]
+        required: true
+      delta:
+        type: int_range
+        min: 1
+        max: 10
+        required: false
+        default: 1
+    primitive:
+      core_tool: app_volume
+      volume_sign: 1
+    receipt: 操作已完成
+  app_volume_down:
+    risk: low
+    slots:
+      target:
+        type: enum
+        values: [game, music, browser, chat]
+        required: true
+      delta:
+        type: int_range
+        min: 1
+        max: 10
+        required: false
+        default: 1
+    primitive:
+      core_tool: app_volume
+      volume_sign: -1
+    receipt: 操作已完成
+  media_play:
+    risk: low
+    primitive:
+      core_tool: media
+      fixed_slots:
+        action: play
+    receipt: 操作已完成
+  media_pause:
+    risk: low
+    primitive:
+      core_tool: media
+      fixed_slots:
+        action: pause
+    receipt: 操作已完成
+  media_next:
+    risk: low
+    primitive:
+      core_tool: media
+      fixed_slots:
+        action: next
+    receipt: 操作已完成
+  media_previous:
+    risk: low
+    primitive:
+      core_tool: media
+      fixed_slots:
+        action: previous
+    receipt: 操作已完成
+  switch_out:
+    risk: low
+    slots:
+      target:
+        type: enum
+        values: [browser, chat]
+        required: true
+    primitive:
+      core_tool: switch_out
+    receipt: 已切换
+  reminder:
+    risk: low
+    slots:
+      minutes:
+        type: int_range
+        min: 1
+        max: 720
+        required: true
+      message:
+        type: text
+        required: false
+        default: 时间到了
+    primitive:
+      core_tool: reminder
+    receipt: 已设置 {minutes} 分钟后的提醒
+  cancel_reminder:
+    risk: low
+    primitive:
+      core_tool: cancel_reminder
+    receipt: 已取消提醒
+  schedule_shutdown:
+    risk: high
+    confirm: true
+    confirm_prompt: 确认在 {minutes} 分钟后关闭电脑吗？请说确认或取消
+    slots:
+      minutes:
+        type: int_range
+        min: 1
+        max: 720
+        required: true
+    primitive:
+      core_tool: schedule_shutdown
+    receipt: 已设置 {minutes} 分钟后关机
+  cancel_shutdown:
+    risk: low
+    primitive:
+      core_tool: cancel_shutdown
+    receipt: 已取消关机

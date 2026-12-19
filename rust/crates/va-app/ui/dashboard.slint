@@ -1,0 +1,1708 @@
+import { ScrollView, ComboBox } from "std-widgets.slint";
+import {
+    Md3Palette,
+    Md3Card,
+    Md3Badge,
+    Md3Button,
+    Md3SmallButton,
+    Md3Chip,
+    Md3Switch,
+    Md3NavItem,
+    Md3TextField,
+    Md3MetricTile,
+} from "components.slint";
+
+export struct ChoiceRowItem {
+    index: int,
+    display-index: int,
+    name: string,
+    source-label: string,
+    detail: string,
+    score-text: string,
+}
+
+export struct AppRowItem {
+    key: string,
+    name: string,
+    source-label: string,
+    aliases-summary: string,
+    personal-aliases: [string],
+}
+
+export struct HistoryRowItem {
+    request-id: string,
+    timestamp-display: string,
+    text: string,
+    status: string,
+    status-label: string,
+    message: string,
+    elapsed-display: string,
+    raw-json: string,
+}
+
+export component DashboardWindow inherits Window {
+    title: "语音副驾 — 离线桌面控制台";
+    default-font-family: "Microsoft YaHei UI";
+    min-width: 960px;
+    min-height: 660px;
+    preferred-width: 1140px;
+    preferred-height: 760px;
+    background: Md3Palette.bg;
+
+    // Navigation
+    in-out property <int> active-page: 0;
+
+    // Page 0: Console
+    in property <string> mode-badge: "就绪";
+    in property <color> mode-accent: #8AB4F8;
+    in property <bool> is-recording: false;
+    in property <bool> is-playing: false;
+    in property <bool> is-active: false;
+    in property <string> status-line: "纯本地离线语音助手";
+    in property <float> audio-level: 0.0;
+    in property <string> partial-text: "";
+    in property <string> final-text: "";
+    in property <string> last-result-status: "";
+    in property <string> last-result-status-label: "";
+    in property <string> last-result-message: "";
+    in property <[ChoiceRowItem]> choices: [];
+    in property <int> selected-choice: 0;
+    in property <string> confirm-prompt: "";
+    in property <string> cold-start-text: "0 ms";
+    in property <string> asr-ms-text: "0 ms";
+    in property <string> route-ms-text: "0 ms";
+    in property <string> exec-ms-text: "0 ms";
+    in property <string> tts-ms-text: "0 ms";
+    in property <string> total-ms-text: "0 ms";
+    in property <string> memory-mb-text: "0.0 MB";
+    in-out property <string> quick-command-text: "";
+
+    // Page 1: Apps & Aliases
+    in-out property <string> app-search-query: "";
+    in property <int> total-app-count: 0;
+    in property <[AppRowItem]> apps: [];
+    in-out property <int> selected-app-index: 0;
+    in-out property <string> alias-input: "";
+    in property <string> selected-app-key: "";
+    in property <string> selected-app-name: "";
+
+    // Page 2: Request History
+    in property <[HistoryRowItem]> history: [];
+    in-out property <int> selected-history-index: 0;
+
+    // Page 3: Settings & Diagnostics
+    in property <[string]> available-inputs: ["跟随系统默认输入"];
+    in-out property <int> selected-input-index: 0;
+    in-out property <string> selected-input-label: "跟随系统默认输入";
+    in property <bool> tts-enabled: true;
+    in property <[string]> available-voices: [];
+    in-out property <int> selected-voice-index: 0;
+    in-out property <string> selected-voice-label: "";
+    in property <bool> wake-available: false;
+    in property <bool> wake-enabled: false;
+    in property <bool> island-enabled: true;
+    in property <bool> island-position-top: false;
+    in property <bool> gamepad-enabled: true;
+    in property <string> gamepad-mode: "readonly_hid";
+    in property <string> gamepad-binding: "mute";
+    in property <string> gamepad-active-binding: "mute";
+    in property <bool> gamepad-connected: false;
+    in property <string> gamepad-product: "";
+    in property <bool> untethered-detected: false;
+    in property <bool> diagnostics-save-wav: false;
+    in property <string> last-diagnostic-wav: "";
+
+    // Callbacks -> AppCommand
+    callback toggle-voice();
+    callback cancel-voice();
+    callback interrupt-tts();
+    callback submit-text(string);
+    callback choose-candidate(int, bool);
+    callback confirm-action(bool);
+    callback app-search-changed(string);
+    callback select-app(int);
+    callback add-alias(string, string);
+    callback remove-alias(string);
+    callback rescan-apps();
+    callback refresh-history();
+    callback export-history();
+    callback set-input-route(string);
+    callback set-tts-enabled(bool);
+    callback set-tts-voice(string);
+    callback set-wake-enabled(bool);
+    callback set-island-enabled(bool);
+    callback set-island-position(bool);
+    callback set-gamepad-enabled(bool);
+    callback set-gamepad-mode(string);
+    callback set-gamepad-binding(string);
+    callback set-diagnostics-save-wav(bool);
+    callback replay-diagnostic-wav(string);
+
+    HorizontalLayout {
+        padding: 0px;
+        spacing: 0px;
+
+        // ============================================================
+        // Left Material 3 Navigation Rail
+        // ============================================================
+        Rectangle {
+            width: 204px;
+            background: Md3Palette.surface;
+
+            // Right hairline divider
+            Rectangle {
+                x: parent.width - 1px;
+                width: 1px;
+                height: parent.height;
+                background: Md3Palette.outline-variant;
+            }
+
+            VerticalLayout {
+                padding: 16px;
+                spacing: 8px;
+
+                VerticalLayout {
+                    padding-left: 8px;
+                    padding-top: 4px;
+                    padding-bottom: 12px;
+                    spacing: 2px;
+
+                    Text {
+                        text: "语音副驾";
+                        color: Md3Palette.on-surface;
+                        font-size: 20px;
+                        font-weight: 700;
+                    }
+
+                    Text {
+                        text: "纯本地 · 零显存 · 低延迟";
+                        color: Md3Palette.on-surface-variant;
+                        font-size: 11px;
+                    }
+                }
+
+                Md3NavItem {
+                    icon-glyph: "◎";
+                    label: "控制台";
+                    active: root.active-page == 0;
+                    clicked => { root.active-page = 0; }
+                }
+
+                Md3NavItem {
+                    icon-glyph: "⊞";
+                    label: "应用与别名";
+                    active: root.active-page == 1;
+                    clicked => { root.active-page = 1; }
+                }
+
+                Md3NavItem {
+                    icon-glyph: "◷";
+                    label: "请求历史";
+                    active: root.active-page == 2;
+                    clicked => { root.active-page = 2; }
+                }
+
+                Md3NavItem {
+                    icon-glyph: "⚙";
+                    label: "设置与诊断";
+                    active: root.active-page == 3;
+                    clicked => { root.active-page = 3; }
+                }
+
+                Rectangle { vertical-stretch: 1; }
+
+                // Rail footer status card
+                Md3Card {
+                    card-bg: Md3Palette.surface-container;
+
+                    VerticalLayout {
+                        padding: 12px;
+                        spacing: 6px;
+
+                        HorizontalLayout {
+                            spacing: 8px;
+                            alignment: start;
+
+                            Rectangle {
+                                width: 9px;
+                                height: 9px;
+                                border-radius: 5px;
+                                background: root.mode-accent;
+                                y: (parent.height - self.height) / 2;
+                            }
+
+                            Text {
+                                text: root.mode-badge;
+                                color: Md3Palette.on-surface;
+                                font-size: 13px;
+                                font-weight: 600;
+                                vertical-alignment: center;
+                            }
+                        }
+
+                        Text {
+                            text: "内存占用：" + root.memory-mb-text;
+                            color: Md3Palette.on-surface-variant;
+                            font-size: 11px;
+                        }
+
+                        Text {
+                            text: root.gamepad-connected
+                                ? "手柄：" + (root.gamepad-product != "" ? root.gamepad-product : "DualSense 已连接")
+                                : "手柄：未连接";
+                            color: root.gamepad-connected ? Md3Palette.wake : Md3Palette.on-surface-variant;
+                            font-size: 11px;
+                            overflow: elide;
+                        }
+                    }
+                }
+            }
+        }
+
+        // ============================================================
+        // Main Content Pane
+        // ============================================================
+        Rectangle {
+            horizontal-stretch: 1;
+            background: Md3Palette.bg;
+
+            // --------------------------------------------------------
+            // PAGE 0: Console (控制台)
+            // --------------------------------------------------------
+            if root.active-page == 0: ScrollView {
+                width: 100%;
+                height: 100%;
+
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 16px;
+                    alignment: start;
+
+                    // Header row
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: space-between;
+
+                        VerticalLayout {
+                            spacing: 2px;
+                            Text {
+                                text: "语音控制台";
+                                color: Md3Palette.on-surface;
+                                font-size: 22px;
+                                font-weight: 700;
+                            }
+                            Text {
+                                text: root.status-line;
+                                color: Md3Palette.on-surface-variant;
+                                font-size: 13px;
+                            }
+                        }
+
+                        Md3Badge {
+                            label: root.mode-badge;
+                            show-dot: true;
+                            dot-color: root.mode-accent;
+                            bg-color: Md3Palette.surface-container-high;
+                            text-color: Md3Palette.on-surface;
+                            y: (parent.height - self.height) / 2;
+                        }
+                    }
+
+                    // Hero voice control & audio meter card
+                    Md3Card {
+                        VerticalLayout {
+                            padding: 20px;
+                            spacing: 14px;
+
+                            HorizontalLayout {
+                                spacing: 12px;
+                                alignment: space-between;
+
+                                HorizontalLayout {
+                                    spacing: 10px;
+                                    alignment: start;
+
+                                    Md3Button {
+                                        label: root.is-recording ? "停止录音" : "开始说话";
+                                        variant: root.is-recording ? "danger" : "primary";
+                                        min-btn-width: 128px;
+                                        clicked => { root.toggle-voice(); }
+                                    }
+
+                                    Md3Button {
+                                        label: "取消";
+                                        variant: "outlined";
+                                        enabled: root.is-active;
+                                        min-btn-width: 76px;
+                                        clicked => { root.cancel-voice(); }
+                                    }
+
+                                    Md3Button {
+                                        label: "打断播报";
+                                        variant: "tonal";
+                                        enabled: root.is-playing || root.is-active;
+                                        min-btn-width: 96px;
+                                        clicked => { root.interrupt-tts(); }
+                                    }
+                                }
+
+                                Md3Badge {
+                                    label: root.wake-enabled ? "唤醒词开启" : (root.wake-available ? "唤醒词待命" : "唤醒词未启用");
+                                    bg-color: root.wake-enabled ? Md3Palette.wake-container : Md3Palette.surface-container-high;
+                                    text-color: root.wake-enabled ? Md3Palette.on-wake-container : Md3Palette.on-surface-variant;
+                                    y: (parent.height - self.height) / 2;
+                                }
+                            }
+
+                            // Live audio level meter
+                            VerticalLayout {
+                                spacing: 6px;
+
+                                HorizontalLayout {
+                                    alignment: space-between;
+                                    Text {
+                                        text: "实时输入电平";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 12px;
+                                    }
+                                    Text {
+                                        text: Math.round(Math.clamp(root.audio-level, 0.0, 1.0) * 100) + "%";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 12px;
+                                    }
+                                }
+
+                                Rectangle {
+                                    height: 8px;
+                                    border-radius: 4px;
+                                    background: Md3Palette.surface-container-high;
+                                    clip: true;
+
+                                    Rectangle {
+                                        x: 0px;
+                                        y: 0px;
+                                        height: parent.height;
+                                        width: parent.width * Math.clamp(root.audio-level, 0.0, 1.0);
+                                        border-radius: 4px;
+                                        background: root.mode-accent;
+                                        animate width { duration: 60ms; }
+                                    }
+                                }
+                            }
+
+                            // Quick text command bar
+                            HorizontalLayout {
+                                spacing: 10px;
+
+                                Md3TextField {
+                                    horizontal-stretch: 1;
+                                    text <=> root.quick-command-text;
+                                    placeholder: "输入文本指令直接执行，例如：打开计算器、调大音量、进入大屏模式...";
+                                    accepted(val) => {
+                                        if val != "" {
+                                            root.submit-text(val);
+                                            root.quick-command-text = "";
+                                        }
+                                    }
+                                }
+
+                                Md3Button {
+                                    label: "执行";
+                                    variant: "tonal";
+                                    min-btn-width: 84px;
+                                    clicked => {
+                                        if root.quick-command-text != "" {
+                                            root.submit-text(root.quick-command-text);
+                                            root.quick-command-text = "";
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // High-risk confirmation banner (only visible when confirm-prompt != "")
+                    if root.confirm-prompt != "": Md3Card {
+                        card-bg: Md3Palette.confirm-container;
+                        card-border: Md3Palette.confirm;
+
+                        HorizontalLayout {
+                            padding: 16px;
+                            spacing: 14px;
+                            alignment: space-between;
+
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 4px;
+
+                                Text {
+                                    text: "高危操作二次确认";
+                                    color: Md3Palette.confirm;
+                                    font-size: 13px;
+                                    font-weight: 700;
+                                }
+
+                                Text {
+                                    text: root.confirm-prompt;
+                                    color: Md3Palette.on-confirm-container;
+                                    font-size: 14px;
+                                    wrap: word-wrap;
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 8px;
+                                alignment: end;
+
+                                Md3Button {
+                                    label: "确认执行";
+                                    variant: "confirm";
+                                    min-btn-width: 96px;
+                                    y: (parent.height - self.height) / 2;
+                                    clicked => { root.confirm-action(true); }
+                                }
+
+                                Md3Button {
+                                    label: "取消";
+                                    variant: "outlined";
+                                    min-btn-width: 72px;
+                                    y: (parent.height - self.height) / 2;
+                                    clicked => { root.confirm-action(false); }
+                                }
+                            }
+                        }
+                    }
+
+                    // Live transcription & execution result card
+                    Md3Card {
+                        VerticalLayout {
+                            padding: 18px;
+                            spacing: 12px;
+
+                            HorizontalLayout {
+                                alignment: space-between;
+
+                                Text {
+                                    text: "识别与执行回执";
+                                    color: Md3Palette.on-surface;
+                                    font-size: 15px;
+                                    font-weight: 700;
+                                }
+
+                                if root.last-result-status-label != "": Md3Badge {
+                                    label: root.last-result-status-label;
+                                    bg-color: root.last-result-status == "ok"
+                                        ? Md3Palette.wake-container
+                                        : (root.last-result-status == "error" || root.last-result-status == "blocked"
+                                            ? Md3Palette.error-container
+                                            : Md3Palette.primary-container);
+                                    text-color: root.last-result-status == "ok"
+                                        ? Md3Palette.on-wake-container
+                                        : (root.last-result-status == "error" || root.last-result-status == "blocked"
+                                            ? Md3Palette.on-error-container
+                                            : Md3Palette.on-primary-container);
+                                }
+                            }
+
+                            Rectangle {
+                                min-height: 46px;
+                                border-radius: 12px;
+                                background: Md3Palette.surface-container;
+
+                                VerticalLayout {
+                                    padding: 12px;
+                                    spacing: 4px;
+
+                                    Text {
+                                        text: "实时流式转写";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 11px;
+                                    }
+
+                                    Text {
+                                        text: root.partial-text != ""
+                                            ? root.partial-text
+                                            : (root.final-text != "" ? root.final-text : "等待语音或文本指令...");
+                                        color: (root.partial-text != "" || root.final-text != "")
+                                            ? Md3Palette.on-surface
+                                            : Md3Palette.on-surface-variant;
+                                        font-size: 15px;
+                                        font-weight: 600;
+                                        wrap: word-wrap;
+                                    }
+                                }
+                            }
+
+                            if root.final-text != "" || root.last-result-message != "": HorizontalLayout {
+                                spacing: 12px;
+
+                                Rectangle {
+                                    horizontal-stretch: 1;
+                                    border-radius: 12px;
+                                    background: Md3Palette.surface-container;
+
+                                    VerticalLayout {
+                                        padding: 12px;
+                                        spacing: 4px;
+                                        Text {
+                                            text: "最终识别文本";
+                                            color: Md3Palette.on-surface-variant;
+                                            font-size: 11px;
+                                        }
+                                        Text {
+                                            text: root.final-text != "" ? root.final-text : "—";
+                                            color: Md3Palette.on-surface;
+                                            font-size: 13px;
+                                            wrap: word-wrap;
+                                        }
+                                    }
+                                }
+
+                                Rectangle {
+                                    horizontal-stretch: 1;
+                                    border-radius: 12px;
+                                    background: Md3Palette.surface-container;
+
+                                    VerticalLayout {
+                                        padding: 12px;
+                                        spacing: 4px;
+                                        Text {
+                                            text: "执行回执信息";
+                                            color: Md3Palette.on-surface-variant;
+                                            font-size: 11px;
+                                        }
+                                        Text {
+                                            text: root.last-result-message != "" ? root.last-result-message : "—";
+                                            color: Md3Palette.on-surface;
+                                            font-size: 13px;
+                                            wrap: word-wrap;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Candidate disambiguation card (only visible when choices is non-empty)
+                    if root.choices.length > 0: Md3Card {
+                        card-border: Md3Palette.primary;
+
+                        VerticalLayout {
+                            padding: 18px;
+                            spacing: 10px;
+
+                            HorizontalLayout {
+                                alignment: space-between;
+                                Text {
+                                    text: "候选应用消歧 — 请选择目标";
+                                    color: Md3Palette.primary;
+                                    font-size: 15px;
+                                    font-weight: 700;
+                                }
+                                Text {
+                                    text: "共 " + root.choices.length + " 个候选";
+                                    color: Md3Palette.on-surface-variant;
+                                    font-size: 12px;
+                                }
+                            }
+
+                            for item[idx] in root.choices: Rectangle {
+                                border-radius: 12px;
+                                background: idx == root.selected-choice
+                                    ? Md3Palette.surface-container-high
+                                    : Md3Palette.surface-container;
+                                border-width: 1px;
+                                border-color: idx == root.selected-choice
+                                    ? Md3Palette.primary
+                                    : Md3Palette.outline-variant;
+
+                                HorizontalLayout {
+                                    padding: 12px;
+                                    spacing: 12px;
+                                    alignment: space-between;
+
+                                    HorizontalLayout {
+                                        horizontal-stretch: 1;
+                                        spacing: 10px;
+
+                                        Rectangle {
+                                            width: 26px;
+                                            height: 26px;
+                                            border-radius: 13px;
+                                            background: Md3Palette.primary-container;
+                                            y: (parent.height - self.height) / 2;
+
+                                            Text {
+                                                width: 100%;
+                                                height: 100%;
+                                                text: item.display-index;
+                                                color: Md3Palette.on-primary-container;
+                                                font-size: 12px;
+                                                font-weight: 700;
+                                                horizontal-alignment: center;
+                                                vertical-alignment: center;
+                                            }
+                                        }
+
+                                        VerticalLayout {
+                                            horizontal-stretch: 1;
+                                            spacing: 2px;
+
+                                            HorizontalLayout {
+                                                spacing: 8px;
+                                                alignment: start;
+
+                                                Text {
+                                                    text: item.name;
+                                                    color: Md3Palette.on-surface;
+                                                    font-size: 14px;
+                                                    font-weight: 600;
+                                                    vertical-alignment: center;
+                                                }
+
+                                                Md3Badge {
+                                                    label: item.source-label;
+                                                    bg-color: Md3Palette.surface;
+                                                    text-color: Md3Palette.on-surface-variant;
+                                                }
+                                            }
+
+                                            Text {
+                                                text: item.detail + " · 匹配度 " + item.score-text;
+                                                color: Md3Palette.on-surface-variant;
+                                                font-size: 11px;
+                                                overflow: elide;
+                                            }
+                                        }
+                                    }
+
+                                    HorizontalLayout {
+                                        spacing: 8px;
+                                        alignment: end;
+
+                                        Md3SmallButton {
+                                            label: "打开";
+                                            variant: "primary";
+                                            y: (parent.height - self.height) / 2;
+                                            clicked => { root.choose-candidate(item.index, false); }
+                                        }
+
+                                        Md3SmallButton {
+                                            label: "打开并记住别名";
+                                            variant: "tonal";
+                                            y: (parent.height - self.height) / 2;
+                                            clicked => { root.choose-candidate(item.index, true); }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Latency & resource telemetry strip
+                    Md3Card {
+                        VerticalLayout {
+                            padding: 16px;
+                            spacing: 10px;
+
+                            Text {
+                                text: "延迟与资源遥测";
+                                color: Md3Palette.on-surface;
+                                font-size: 14px;
+                                font-weight: 700;
+                            }
+
+                            HorizontalLayout {
+                                spacing: 8px;
+
+                                Md3MetricTile {
+                                    horizontal-stretch: 1;
+                                    label: "冷启动";
+                                    value: root.cold-start-text;
+                                }
+                                Md3MetricTile {
+                                    horizontal-stretch: 1;
+                                    label: "ASR";
+                                    value: root.asr-ms-text;
+                                }
+                                Md3MetricTile {
+                                    horizontal-stretch: 1;
+                                    label: "路由";
+                                    value: root.route-ms-text;
+                                }
+                                Md3MetricTile {
+                                    horizontal-stretch: 1;
+                                    label: "执行";
+                                    value: root.exec-ms-text;
+                                }
+                                Md3MetricTile {
+                                    horizontal-stretch: 1;
+                                    label: "TTS";
+                                    value: root.tts-ms-text;
+                                }
+                                Md3MetricTile {
+                                    horizontal-stretch: 1;
+                                    label: "总耗时";
+                                    value: root.total-ms-text;
+                                    accent: Md3Palette.wake;
+                                }
+                                Md3MetricTile {
+                                    horizontal-stretch: 1;
+                                    label: "工作集内存";
+                                    value: root.memory-mb-text;
+                                    accent: Md3Palette.confirm;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // --------------------------------------------------------
+            // PAGE 1: Apps & Aliases (应用与别名)
+            // --------------------------------------------------------
+            if root.active-page == 1: VerticalLayout {
+                padding: 24px;
+                spacing: 14px;
+
+                // Header + Search + Rescan
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: space-between;
+
+                    VerticalLayout {
+                        spacing: 2px;
+                        Text {
+                            text: "应用与个人别名";
+                            color: Md3Palette.on-surface;
+                            font-size: 22px;
+                            font-weight: 700;
+                        }
+                        Text {
+                            text: "个人别名保存在本机个人目录中，重新扫描应用索引永不覆盖";
+                            color: Md3Palette.on-surface-variant;
+                            font-size: 12px;
+                        }
+                    }
+
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: end;
+
+                        Md3Badge {
+                            label: "已索引 " + root.total-app-count + " 项 · 当前 " + root.apps.length + " 项";
+                            bg-color: Md3Palette.surface-container-high;
+                            text-color: Md3Palette.on-surface;
+                            y: (parent.height - self.height) / 2;
+                        }
+
+                        Md3Button {
+                            label: "重新扫描索引";
+                            variant: "tonal";
+                            min-btn-width: 112px;
+                            y: (parent.height - self.height) / 2;
+                            clicked => { root.rescan-apps(); }
+                        }
+                    }
+                }
+
+                Md3TextField {
+                    text <=> root.app-search-query;
+                    placeholder: "按名称、Key、内置别名或个人别名实时搜索...";
+                    edited(q) => { root.app-search-changed(q); }
+                    accepted(q) => { root.app-search-changed(q); }
+                }
+
+                // Scrollable list of discovered apps
+                Md3Card {
+                    vertical-stretch: 1;
+
+                    ScrollView {
+                        width: 100%;
+                        height: 100%;
+
+                        VerticalLayout {
+                            padding: 12px;
+                            spacing: 8px;
+                            alignment: start;
+
+                            if root.apps.length == 0: Rectangle {
+                                height: 120px;
+                                Text {
+                                    width: 100%;
+                                    height: 100%;
+                                    text: "未找到匹配的应用，请调整搜索词或点击「重新扫描索引」";
+                                    color: Md3Palette.on-surface-variant;
+                                    font-size: 13px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+
+                            for app[idx] in root.apps: Rectangle {
+                                border-radius: 12px;
+                                background: idx == root.selected-app-index
+                                    ? Md3Palette.surface-container-high
+                                    : Md3Palette.surface-container;
+                                border-width: 1px;
+                                border-color: idx == root.selected-app-index
+                                    ? Md3Palette.primary
+                                    : Md3Palette.outline-variant;
+
+                                TouchArea {
+                                    mouse-cursor: pointer;
+                                    clicked => {
+                                        root.selected-app-index = idx;
+                                        root.select-app(idx);
+                                    }
+                                }
+
+                                VerticalLayout {
+                                    padding: 12px;
+                                    spacing: 6px;
+
+                                    HorizontalLayout {
+                                        spacing: 8px;
+                                        alignment: space-between;
+
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            alignment: start;
+
+                                            Text {
+                                                text: app.name;
+                                                color: Md3Palette.on-surface;
+                                                font-size: 14px;
+                                                font-weight: 700;
+                                                vertical-alignment: center;
+                                            }
+
+                                            Md3Badge {
+                                                label: app.source-label;
+                                                bg-color: Md3Palette.surface;
+                                                text-color: Md3Palette.on-surface-variant;
+                                            }
+                                        }
+
+                                        Text {
+                                            text: "key: " + app.key;
+                                            color: Md3Palette.on-surface-variant;
+                                            font-size: 11px;
+                                            vertical-alignment: center;
+                                        }
+                                    }
+
+                                    if app.aliases-summary != "": Text {
+                                        text: "内置别名：" + app.aliases-summary;
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 12px;
+                                        wrap: word-wrap;
+                                    }
+
+                                    if app.personal-aliases.length > 0: HorizontalLayout {
+                                        spacing: 8px;
+                                        alignment: start;
+
+                                        Text {
+                                            text: "个人别名：";
+                                            color: Md3Palette.wake;
+                                            font-size: 12px;
+                                            font-weight: 600;
+                                            vertical-alignment: center;
+                                        }
+
+                                        for pa in app.personal-aliases: Rectangle {
+                                            height: 26px;
+                                            border-radius: 13px;
+                                            background: Md3Palette.wake-container;
+
+                                            HorizontalLayout {
+                                                padding-left: 10px;
+                                                padding-right: 4px;
+                                                spacing: 6px;
+
+                                                Text {
+                                                    text: pa;
+                                                    color: Md3Palette.on-wake-container;
+                                                    font-size: 12px;
+                                                    font-weight: 600;
+                                                    vertical-alignment: center;
+                                                }
+
+                                                Md3SmallButton {
+                                                    label: "删除";
+                                                    variant: "danger";
+                                                    height: 20px;
+                                                    y: (parent.height - self.height) / 2;
+                                                    clicked => { root.remove-alias(pa); }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Add personal alias bar for the selected app
+                Md3Card {
+                    HorizontalLayout {
+                        padding: 14px;
+                        spacing: 10px;
+
+                        VerticalLayout {
+                            spacing: 2px;
+                            min-width: 170px;
+                            alignment: center;
+
+                            Text {
+                                text: "为选中应用添加别名";
+                                color: Md3Palette.on-surface-variant;
+                                font-size: 11px;
+                            }
+                            Text {
+                                text: root.selected-app-name != "" ? root.selected-app-name : "请先选择上方应用";
+                                color: Md3Palette.on-surface;
+                                font-size: 13px;
+                                font-weight: 700;
+                                overflow: elide;
+                            }
+                        }
+
+                        Md3TextField {
+                            horizontal-stretch: 1;
+                            text <=> root.alias-input;
+                            placeholder: "输入想说出的口语别名，例如：我的浏览器、老头环...";
+                            accepted(val) => {
+                                if root.selected-app-key != "" && val != "" {
+                                    root.add-alias(root.selected-app-key, val);
+                                    root.alias-input = "";
+                                }
+                            }
+                        }
+
+                        Md3Button {
+                            label: "记住别名";
+                            variant: "primary";
+                            enabled: root.selected-app-key != "" && root.alias-input != "";
+                            min-btn-width: 96px;
+                            clicked => {
+                                if root.selected-app-key != "" && root.alias-input != "" {
+                                    root.add-alias(root.selected-app-key, root.alias-input);
+                                    root.alias-input = "";
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // --------------------------------------------------------
+            // PAGE 2: Request History (请求历史)
+            // --------------------------------------------------------
+            if root.active-page == 2: VerticalLayout {
+                padding: 24px;
+                spacing: 14px;
+
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: space-between;
+
+                    VerticalLayout {
+                        spacing: 2px;
+                        Text {
+                            text: "请求历史";
+                            color: Md3Palette.on-surface;
+                            font-size: 22px;
+                            font-weight: 700;
+                        }
+                        Text {
+                            text: "有界只读尾部读取（最多 2 MB / 100 条，当前 " + root.history.length + " 条）";
+                            color: Md3Palette.on-surface-variant;
+                            font-size: 12px;
+                        }
+                    }
+
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: end;
+
+                        Md3Button {
+                            label: "刷新历史";
+                            variant: "tonal";
+                            min-btn-width: 92px;
+                            y: (parent.height - self.height) / 2;
+                            clicked => { root.refresh-history(); }
+                        }
+
+                        Md3Button {
+                            label: "导出 JSONL";
+                            variant: "outlined";
+                            min-btn-width: 100px;
+                            y: (parent.height - self.height) / 2;
+                            clicked => { root.export-history(); }
+                        }
+                    }
+                }
+
+                // Split master-detail view
+                HorizontalLayout {
+                    vertical-stretch: 1;
+                    spacing: 14px;
+
+                    // Left: history rows
+                    Md3Card {
+                        horizontal-stretch: 1;
+
+                        ScrollView {
+                            width: 100%;
+                            height: 100%;
+
+                            VerticalLayout {
+                                padding: 10px;
+                                spacing: 8px;
+                                alignment: start;
+
+                                if root.history.length == 0: Rectangle {
+                                    height: 140px;
+                                    Text {
+                                        width: 100%;
+                                        height: 100%;
+                                        text: "暂无请求记录";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 13px;
+                                        horizontal-alignment: center;
+                                        vertical-alignment: center;
+                                    }
+                                }
+
+                                for rec[idx] in root.history: Rectangle {
+                                    border-radius: 12px;
+                                    background: idx == root.selected-history-index
+                                        ? Md3Palette.surface-container-high
+                                        : Md3Palette.surface-container;
+                                    border-width: 1px;
+                                    border-color: idx == root.selected-history-index
+                                        ? Md3Palette.primary
+                                        : Md3Palette.outline-variant;
+
+                                    TouchArea {
+                                        mouse-cursor: pointer;
+                                        clicked => { root.selected-history-index = idx; }
+                                    }
+
+                                    VerticalLayout {
+                                        padding: 12px;
+                                        spacing: 6px;
+
+                                        HorizontalLayout {
+                                            alignment: space-between;
+                                            spacing: 8px;
+
+                                            Text {
+                                                text: rec.timestamp-display;
+                                                color: Md3Palette.on-surface-variant;
+                                                font-size: 11px;
+                                                vertical-alignment: center;
+                                            }
+
+                                            HorizontalLayout {
+                                                spacing: 6px;
+
+                                                Md3Badge {
+                                                    label: rec.status-label;
+                                                    bg-color: rec.status == "ok"
+                                                        ? Md3Palette.wake-container
+                                                        : (rec.status == "error" || rec.status == "blocked"
+                                                            ? Md3Palette.error-container
+                                                            : Md3Palette.primary-container);
+                                                    text-color: rec.status == "ok"
+                                                        ? Md3Palette.on-wake-container
+                                                        : (rec.status == "error" || rec.status == "blocked"
+                                                            ? Md3Palette.on-error-container
+                                                            : Md3Palette.on-primary-container);
+                                                }
+
+                                                Text {
+                                                    text: rec.elapsed-display;
+                                                    color: Md3Palette.on-surface-variant;
+                                                    font-size: 11px;
+                                                    vertical-alignment: center;
+                                                }
+                                            }
+                                        }
+
+                                        Text {
+                                            text: rec.text != "" ? rec.text : "(无识别文本)";
+                                            color: Md3Palette.on-surface;
+                                            font-size: 14px;
+                                            font-weight: 600;
+                                            overflow: elide;
+                                        }
+
+                                        if rec.message != "": Text {
+                                            text: rec.message;
+                                            color: Md3Palette.on-surface-variant;
+                                            font-size: 12px;
+                                            overflow: elide;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Right: selected detail + formatted JSON
+                    Md3Card {
+                        horizontal-stretch: 1;
+
+                        VerticalLayout {
+                            padding: 16px;
+                            spacing: 10px;
+
+                            Text {
+                                text: "请求详情与原始日志";
+                                color: Md3Palette.on-surface;
+                                font-size: 15px;
+                                font-weight: 700;
+                            }
+
+                            if root.history.length > 0 && root.selected-history-index >= 0 && root.selected-history-index < root.history.length: VerticalLayout {
+                                vertical-stretch: 1;
+                                spacing: 10px;
+
+                                Rectangle {
+                                    border-radius: 12px;
+                                    background: Md3Palette.surface-container;
+
+                                    VerticalLayout {
+                                        padding: 12px;
+                                        spacing: 4px;
+
+                                        Text {
+                                            text: "请求 ID：" + root.history[root.selected-history-index].request-id;
+                                            color: Md3Palette.on-surface-variant;
+                                            font-size: 11px;
+                                            overflow: elide;
+                                        }
+                                        Text {
+                                            text: "指令：" + (root.history[root.selected-history-index].text != "" ? root.history[root.selected-history-index].text : "—");
+                                            color: Md3Palette.on-surface;
+                                            font-size: 14px;
+                                            font-weight: 600;
+                                            wrap: word-wrap;
+                                        }
+                                        Text {
+                                            text: "状态：" + root.history[root.selected-history-index].status-label + " · 耗时 " + root.history[root.selected-history-index].elapsed-display;
+                                            color: Md3Palette.primary;
+                                            font-size: 12px;
+                                        }
+                                        if root.history[root.selected-history-index].message != "": Text {
+                                            text: "回执：" + root.history[root.selected-history-index].message;
+                                            color: Md3Palette.on-surface-variant;
+                                            font-size: 12px;
+                                            wrap: word-wrap;
+                                        }
+                                    }
+                                }
+
+                                Rectangle {
+                                    vertical-stretch: 1;
+                                    border-radius: 12px;
+                                    background: #0D0F14;
+                                    border-width: 1px;
+                                    border-color: Md3Palette.outline-variant;
+
+                                    ScrollView {
+                                        width: 100%;
+                                        height: 100%;
+
+                                        VerticalLayout {
+                                            padding: 12px;
+                                            alignment: start;
+
+                                            Text {
+                                                text: root.history[root.selected-history-index].raw-json;
+                                                color: #C7D0E2;
+                                                font-family: "Consolas";
+                                                font-size: 12px;
+                                                wrap: word-wrap;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            if root.history.length == 0: Rectangle {
+                                vertical-stretch: 1;
+                                Text {
+                                    width: 100%;
+                                    height: 100%;
+                                    text: "选择左侧任意历史记录以查看详细 JSON 事件流";
+                                    color: Md3Palette.on-surface-variant;
+                                    font-size: 13px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // --------------------------------------------------------
+            // PAGE 3: Settings & Diagnostics (设置与诊断)
+            // --------------------------------------------------------
+            if root.active-page == 3: ScrollView {
+                width: 100%;
+                height: 100%;
+
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 16px;
+                    alignment: start;
+
+                    VerticalLayout {
+                        spacing: 2px;
+                        Text {
+                            text: "设置与诊断";
+                            color: Md3Palette.on-surface;
+                            font-size: 22px;
+                            font-weight: 700;
+                        }
+                        Text {
+                            text: "即时生效并持久化至本机个人配置，无需重启宿主";
+                            color: Md3Palette.on-surface-variant;
+                            font-size: 12px;
+                        }
+                    }
+
+                    // 1. Audio Input Routing
+                    Md3Card {
+                        VerticalLayout {
+                            padding: 18px;
+                            spacing: 10px;
+
+                            Text {
+                                text: "音频输入路由";
+                                color: Md3Palette.on-surface;
+                                font-size: 15px;
+                                font-weight: 700;
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                VerticalLayout {
+                                    horizontal-stretch: 1;
+                                    spacing: 2px;
+                                    Text {
+                                        text: "麦克风设备";
+                                        color: Md3Palette.on-surface;
+                                        font-size: 13px;
+                                    }
+                                    Text {
+                                        text: "默认「跟随系统默认输入」每次开始录音时动态解析系统默认设备";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 11px;
+                                        wrap: word-wrap;
+                                    }
+                                }
+
+                                ComboBox {
+                                    width: 280px;
+                                    model: root.available-inputs;
+                                    current-index <=> root.selected-input-index;
+                                    current-value <=> root.selected-input-label;
+                                    selected(val) => { root.set-input-route(val); }
+                                }
+                            }
+                        }
+                    }
+
+                    // 2. TTS Settings
+                    Md3Card {
+                        VerticalLayout {
+                            padding: 18px;
+                            spacing: 12px;
+
+                            Text {
+                                text: "语音回执 (TTS)";
+                                color: Md3Palette.on-surface;
+                                font-size: 15px;
+                                font-weight: 700;
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                VerticalLayout {
+                                    spacing: 2px;
+                                    Text {
+                                        text: "启用离线语音回执";
+                                        color: Md3Palette.on-surface;
+                                        font-size: 13px;
+                                    }
+                                    Text {
+                                        text: "支持随时打断（Barge-in），新一轮说话或按键瞬间立即静音";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 11px;
+                                    }
+                                }
+
+                                Md3Switch {
+                                    checked: root.tts-enabled;
+                                    y: (parent.height - self.height) / 2;
+                                    toggled(v) => { root.set-tts-enabled(v); }
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                Text {
+                                    text: "SAPI 播报音色";
+                                    color: Md3Palette.on-surface;
+                                    font-size: 13px;
+                                    vertical-alignment: center;
+                                }
+
+                                ComboBox {
+                                    width: 280px;
+                                    enabled: root.tts-enabled && root.available-voices.length > 0;
+                                    model: root.available-voices;
+                                    current-index <=> root.selected-voice-index;
+                                    current-value <=> root.selected-voice-label;
+                                    selected(val) => { root.set-tts-voice(val); }
+                                }
+                            }
+                        }
+                    }
+
+                    // 3. Wake Word & Dynamic Island
+                    Md3Card {
+                        VerticalLayout {
+                            padding: 18px;
+                            spacing: 12px;
+
+                            Text {
+                                text: "唤醒词与灵动岛";
+                                color: Md3Palette.on-surface;
+                                font-size: 15px;
+                                font-weight: 700;
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                VerticalLayout {
+                                    spacing: 2px;
+                                    Text {
+                                        text: "启用离线唤醒词";
+                                        color: root.wake-available ? Md3Palette.on-surface : Md3Palette.disabled-fg;
+                                        font-size: 13px;
+                                    }
+                                    Text {
+                                        text: root.wake-available
+                                            ? "本地 KWS 常驻监听，无网络依赖"
+                                            : "未检测到离线唤醒词模型文件（model/kws-zh-en-3m），当前不可用";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 11px;
+                                    }
+                                }
+
+                                Md3Switch {
+                                    checked: root.wake-enabled;
+                                    enabled: root.wake-available;
+                                    y: (parent.height - self.height) / 2;
+                                    toggled(v) => { root.set-wake-enabled(v); }
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                VerticalLayout {
+                                    spacing: 2px;
+                                    Text {
+                                        text: "启用灵动岛浮窗 HUD";
+                                        color: Md3Palette.on-surface;
+                                        font-size: 13px;
+                                    }
+                                    Text {
+                                        text: "原生 Direct2D 置顶胶囊，不抢游戏焦点";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 11px;
+                                    }
+                                }
+
+                                Md3Switch {
+                                    checked: root.island-enabled;
+                                    y: (parent.height - self.height) / 2;
+                                    toggled(v) => { root.set-island-enabled(v); }
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                Text {
+                                    text: "灵动岛显示位置";
+                                    color: Md3Palette.on-surface;
+                                    font-size: 13px;
+                                    vertical-alignment: center;
+                                }
+
+                                HorizontalLayout {
+                                    spacing: 8px;
+
+                                    Md3Chip {
+                                        label: "屏幕中上方";
+                                        selected: !root.island-position-top;
+                                        enabled: root.island-enabled;
+                                        clicked => { root.set-island-position(false); }
+                                    }
+
+                                    Md3Chip {
+                                        label: "屏幕顶部";
+                                        selected: root.island-position-top;
+                                        enabled: root.island-enabled;
+                                        clicked => { root.set-island-position(true); }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // 4. DualSense Gamepad
+                    Md3Card {
+                        VerticalLayout {
+                            padding: 18px;
+                            spacing: 12px;
+
+                            HorizontalLayout {
+                                spacing: 10px;
+                                alignment: space-between;
+
+                                Text {
+                                    text: "DualSense 手柄";
+                                    color: Md3Palette.on-surface;
+                                    font-size: 15px;
+                                    font-weight: 700;
+                                    vertical-alignment: center;
+                                }
+
+                                HorizontalLayout {
+                                    spacing: 8px;
+
+                                    Md3Badge {
+                                        label: root.gamepad-connected
+                                            ? ("已连接 · " + (root.gamepad-product != "" ? root.gamepad-product : "DualSense"))
+                                            : "未检测到手柄";
+                                        show-dot: true;
+                                        dot-color: root.gamepad-connected ? Md3Palette.wake : Md3Palette.on-surface-variant;
+                                        bg-color: root.gamepad-connected ? Md3Palette.wake-container : Md3Palette.surface-container-high;
+                                        text-color: root.gamepad-connected ? Md3Palette.on-wake-container : Md3Palette.on-surface-variant;
+                                    }
+
+                                    if root.untethered-detected: Md3Badge {
+                                        label: "DS5 Untethered 避让中（当前：" + root.gamepad-active-binding + "）";
+                                        bg-color: Md3Palette.confirm-container;
+                                        text-color: Md3Palette.on-confirm-container;
+                                    }
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                VerticalLayout {
+                                    spacing: 2px;
+                                    Text {
+                                        text: "启用 DualSense 按键触发与菜单导航";
+                                        color: Md3Palette.on-surface;
+                                        font-size: 13px;
+                                    }
+                                    Text {
+                                        text: "支持按住/单击触发语音以及大屏候选与确认导航";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 11px;
+                                    }
+                                }
+
+                                Md3Switch {
+                                    checked: root.gamepad-enabled;
+                                    y: (parent.height - self.height) / 2;
+                                    toggled(v) => { root.set-gamepad-enabled(v); }
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                Text {
+                                    text: "工作模式";
+                                    color: Md3Palette.on-surface;
+                                    font-size: 13px;
+                                    vertical-alignment: center;
+                                }
+
+                                HorizontalLayout {
+                                    spacing: 8px;
+
+                                    Md3Chip {
+                                        label: "共享只读 HID（模式 A）";
+                                        selected: root.gamepad-mode != "bt_mic_bridge";
+                                        enabled: root.gamepad-enabled;
+                                        clicked => { root.set-gamepad-mode("readonly_hid"); }
+                                    }
+
+                                    Md3Chip {
+                                        label: "蓝牙麦 + 虚拟 DS4 桥接（模式 B）";
+                                        selected: root.gamepad-mode == "bt_mic_bridge";
+                                        enabled: root.gamepad-enabled;
+                                        clicked => { root.set-gamepad-mode("bt_mic_bridge"); }
+                                    }
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                VerticalLayout {
+                                    spacing: 2px;
+                                    Text {
+                                        text: "触发按键预设";
+                                        color: Md3Palette.on-surface;
+                                        font-size: 13px;
+                                    }
+                                    Text {
+                                        text: "生效按键：" + (root.gamepad-active-binding != "" ? root.gamepad-active-binding : root.gamepad-binding);
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 11px;
+                                    }
+                                }
+
+                                HorizontalLayout {
+                                    spacing: 6px;
+
+                                    Md3Chip {
+                                        label: "mute";
+                                        selected: root.gamepad-binding == "mute";
+                                        enabled: root.gamepad-enabled;
+                                        clicked => { root.set-gamepad-binding("mute"); }
+                                    }
+                                    Md3Chip {
+                                        label: "touchpad";
+                                        selected: root.gamepad-binding == "touchpad";
+                                        enabled: root.gamepad-enabled;
+                                        clicked => { root.set-gamepad-binding("touchpad"); }
+                                    }
+                                    Md3Chip {
+                                        label: "create";
+                                        selected: root.gamepad-binding == "create";
+                                        enabled: root.gamepad-enabled;
+                                        clicked => { root.set-gamepad-binding("create"); }
+                                    }
+                                    Md3Chip {
+                                        label: "l1+r1";
+                                        selected: root.gamepad-binding == "l1+r1";
+                                        enabled: root.gamepad-enabled;
+                                        clicked => { root.set-gamepad-binding("l1+r1"); }
+                                    }
+                                    Md3Chip {
+                                        label: "create+r3";
+                                        selected: root.gamepad-binding == "create+r3";
+                                        enabled: root.gamepad-enabled;
+                                        clicked => { root.set-gamepad-binding("create+r3"); }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // 5. Diagnostics Recording
+                    Md3Card {
+                        VerticalLayout {
+                            padding: 18px;
+                            spacing: 12px;
+
+                            Text {
+                                text: "诊断录音";
+                                color: Md3Palette.on-surface;
+                                font-size: 15px;
+                                font-weight: 700;
+                            }
+
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: space-between;
+
+                                VerticalLayout {
+                                    spacing: 2px;
+                                    Text {
+                                        text: "保存诊断录音 (WAV)";
+                                        color: Md3Palette.on-surface;
+                                        font-size: 13px;
+                                    }
+                                    Text {
+                                        text: "开启后将最近语音输入保存至本机日志目录，便于离线回放排查";
+                                        color: Md3Palette.on-surface-variant;
+                                        font-size: 11px;
+                                    }
+                                }
+
+                                Md3Switch {
+                                    checked: root.diagnostics-save-wav;
+                                    y: (parent.height - self.height) / 2;
+                                    toggled(v) => { root.set-diagnostics-save-wav(v); }
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 12px;
+                                alignment: space-between;
+
+                                Rectangle {
+                                    horizontal-stretch: 1;
+                                    height: 36px;
+                                    border-radius: 10px;
+                                    background: Md3Palette.surface-container;
+
+                                    Text {
+                                        x: 12px;
+                                        width: parent.width - 24px;
+                                        height: parent.height;
+                                        text: root.last-diagnostic-wav != "" ? root.last-diagnostic-wav : "暂无最近诊断录音文件";
+                                        color: root.last-diagnostic-wav != "" ? Md3Palette.on-surface : Md3Palette.on-surface-variant;
+                                        font-size: 12px;
+                                        vertical-alignment: center;
+                                        overflow: elide;
+                                    }
+                                }
+
+                                Md3Button {
+                                    label: "回放最近诊断录音";
+                                    variant: "tonal";
+                                    enabled: root.last-diagnostic-wav != "";
+                                    min-btn-width: 140px;
+                                    clicked => { root.replay-diagnostic-wav(root.last-diagnostic-wav); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

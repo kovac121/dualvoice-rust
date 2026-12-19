@@ -1,0 +1,60 @@
+schema_version: 1
+id: steam
+name: Steam 大屏与游戏控制
+description: 基于窗口感知与本地 Steam 状态的大屏开关、游戏启动、一键回游戏、硬件扫描码截图与带确认优雅关闭游戏
+kind: l2
+adapter: adapter.py
+config:
+  screenshot_key: f12
+  close_wait_ms: 800
+actions:
+  open_big_picture:
+    risk: low
+    description: 启动或切入 Steam 大屏模式
+    receipt: 正在打开 Steam 大屏模式
+  exit_big_picture:
+    risk: low
+    description: 退出 Steam 大屏模式回到桌面
+    receipt: 正在退出 Steam 大屏模式
+  launch_game:
+    risk: low
+    description: 通过统一软件列表启动 Steam 游戏（未开 Steam 时自动先拉起 Steam）
+    slots:
+      app:
+        type: text
+        required: true
+    primitive:
+      core_tool: launch_app
+    receipt: 操作已完成
+  screenshot:
+    risk: low
+    description: 游戏内向 Steam Overlay 发送硬件扫描码截图键
+    receipt: 已截图
+  return_to_game:
+    risk: low
+    description: 一键切回当前正在运行的 Steam 游戏窗口
+    receipt: 已回到游戏
+  close_game:
+    risk: high
+    confirm: true
+    confirm_prompt: 确认关闭当前游戏《{fact:steam.running_game}》吗？请说确认或取消
+    description: 语音二次确认后向当前游戏窗口发送优雅关闭（WM_CLOSE）
+    slots:
+      game:
+        type: text
+        required: false
+    receipt: 已发送关闭游戏请求
+  nav_back:
+    risk: low
+    description: Steam 大屏模式返回上一级
+    primitive:
+      send_keys: ["esc"]
+      scancode: true
+    receipt: 已返回
+  nav_confirm:
+    risk: low
+    description: Steam 大屏模式确认当前焦点
+    primitive:
+      send_keys: ["enter"]
+      scancode: true
+    receipt: 已确认

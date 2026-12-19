@@ -1,0 +1,119 @@
+schema_version: 1
+cases:
+  - name: 桌面打开Steam大屏模式优先于通用打开应用
+    utterance: 帮我打开大屏模式
+    context:
+      exe_name: explorer.exe
+      tags: ["steam:installed"]
+    expect:
+      plugin: steam
+      action: open_big_picture
+      confirm: false
+
+  - name: 大屏模式下退出大屏
+    utterance: 退出大屏模式
+    context:
+      exe_name: steamwebhelper.exe
+      title: Steam 大屏模式
+      is_fullscreen: true
+      tags: ["steam:installed", "steam:big_picture"]
+    expect:
+      plugin: steam
+      action: exit_big_picture
+      confirm: false
+
+  - name: 大屏模式下语音返回
+    utterance: 返回
+    context:
+      exe_name: steamwebhelper.exe
+      title: Steam 大屏模式
+      tags: ["steam:installed", "steam:big_picture"]
+    expect:
+      plugin: steam
+      action: nav_back
+
+  - name: 大屏外说返回不误触发Steam返回
+    utterance: 返回
+    context:
+      exe_name: explorer.exe
+      tags: ["steam:installed"]
+    expect:
+      matched: false
+
+  - name: 玩一下游戏通过统一软件列表启动
+    utterance: 玩一下艾尔登法环
+    context:
+      exe_name: explorer.exe
+      tags: ["steam:installed"]
+    expect:
+      plugin: steam
+      action: launch_game
+      slots: { app: 艾尔登法环 }
+
+  - name: 游戏内截图命中
+    utterance: 帮我截个图
+    context:
+      exe_name: eldenring.exe
+      is_fullscreen: true
+      tags: ["steam:installed", "steam:in_game"]
+      facts: { "steam.running_game": "ELDEN RING" }
+    expect:
+      plugin: steam
+      action: screenshot
+      confirm: false
+
+  - name: 桌面说截图不触发Steam游戏截图
+    utterance: 帮我截个图
+    context:
+      exe_name: explorer.exe
+      tags: ["steam:installed"]
+    expect:
+      matched: false
+
+  - name: 游戏内关闭游戏触发高危二次确认
+    utterance: 关闭当前游戏
+    context:
+      exe_name: eldenring.exe
+      is_fullscreen: true
+      tags: ["steam:installed", "steam:in_game"]
+      facts: { "steam.running_game": "ELDEN RING" }
+    expect:
+      plugin: steam
+      action: close_game
+      confirm: true
+      confirm_prompt_contains: "ELDEN RING"
+
+  - name: 游戏内按中文游戏名关闭游戏触发二次确认
+    utterance: 关闭鲁特里一家死了
+    context:
+      exe_name: roottrees.exe
+      is_fullscreen: true
+      tags: ["steam:installed", "steam:in_game"]
+      facts:
+        steam.running_game: 鲁特里一家死了
+        steam.running_game_aliases: 鲁特里一家死了|The Roottrees are Dead
+    expect:
+      plugin: steam
+      action: close_game
+      confirm: true
+      confirm_prompt_contains: "鲁特里一家死了"
+
+  - name: 游戏内说关闭无关软件不误触发关游戏
+    utterance: 关闭微信
+    context:
+      exe_name: roottrees.exe
+      is_fullscreen: true
+      tags: ["steam:installed", "steam:in_game"]
+      facts:
+        steam.running_game: 鲁特里一家死了
+        steam.running_game_aliases: 鲁特里一家死了|The Roottrees are Dead
+    expect:
+      matched: false
+
+  - name: 桌面说关闭游戏不触发Steam关游戏
+    utterance: 关闭游戏
+    context:
+      exe_name: explorer.exe
+      tags: ["steam:installed"]
+    expect:
+      matched: false

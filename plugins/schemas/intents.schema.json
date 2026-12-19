@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Voice Assistant Plugin Intents (intents.yaml)",
+  "type": "object",
+  "required": ["schema_version", "intents"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "rules": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "lists": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "wildcard": { "type": "boolean" },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                { "type": "string", "minLength": 1 },
+                {
+                  "type": "object",
+                  "required": ["in", "out"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "in": { "type": "string", "minLength": 1 },
+                    "out": { "type": ["string", "integer", "boolean"] }
+                  }
+                }
+              ]
+            }
+          },
+          "range": {
+            "type": "object",
+            "required": ["from", "to"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "integer" },
+              "to": { "type": "integer" },
+              "step": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "intents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["action", "sentences"],
+        "additionalProperties": false,
+        "properties": {
+          "action": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,47}$" },
+          "when": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "global": { "type": "boolean" },
+              "tags_all": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "tags_any": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "tags_none": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "exe_in": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "title_regex": { "type": "string", "minLength": 1 },
+              "fullscreen": { "type": "boolean" }
+            }
+          },
+          "sentences": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "slots": {
+            "type": "object",
+            "additionalProperties": { "type": ["string", "integer", "boolean"] }
+          }
+        }
+      }
+    }
+  }
+}

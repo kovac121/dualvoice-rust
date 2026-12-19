@@ -1,0 +1,141 @@
+schema_version: 1
+rules:
+  please: "[请|帮我|麻烦]"
+lists:
+  delta:
+    values:
+      - { in: "(1|一)", out: 1 }
+      - { in: "(2|二|两)", out: 2 }
+      - { in: "(3|三)", out: 3 }
+      - { in: "(4|四)", out: 4 }
+      - { in: "(5|五)", out: 5 }
+      - { in: "(6|六)", out: 6 }
+      - { in: "(7|七)", out: 7 }
+      - { in: "(8|八)", out: 8 }
+      - { in: "(9|九)", out: 9 }
+      - { in: "(10|十)", out: 10 }
+  target:
+    values:
+      - { in: "(游戏|游戏的)", out: "game" }
+      - { in: "(音乐|音乐声|歌)", out: "music" }
+      - { in: "(浏览器|网页)", out: "browser" }
+      - { in: "(聊天|聊天软件|消息)", out: "chat" }
+  minutes:
+    values:
+      - { in: "(1|一)", out: 1 }
+      - { in: "(2|二|两)", out: 2 }
+      - { in: "(3|三)", out: 3 }
+      - { in: "(4|四)", out: 4 }
+      - { in: "(5|五)", out: 5 }
+      - { in: "(6|六)", out: 6 }
+      - { in: "(7|七)", out: 7 }
+      - { in: "(8|八)", out: 8 }
+      - { in: "(9|九)", out: 9 }
+      - { in: "(10|十)", out: 10 }
+      - { in: "(12|十二)", out: 12 }
+      - { in: "(15|十五)", out: 15 }
+      - { in: "(20|二十)", out: 20 }
+      - { in: "(25|二十五)", out: 25 }
+      - { in: "(30|三十|半)", out: 30 }
+      - { in: "(40|四十)", out: 40 }
+      - { in: "(45|四十五)", out: 45 }
+      - { in: "(50|五十)", out: 50 }
+      - { in: "(60|六十)", out: 60 }
+      - { in: "(90|九十)", out: 90 }
+      - { in: "(120|一百二十)", out: 120 }
+      - { in: "(180|一百八十)", out: 180 }
+intents:
+  - action: volume_up
+    when:
+      global: true
+    sentences:
+      - "<please>[把](音量|声音)调(大|高|响)[一点|一些|{delta}[格]]"
+      - "<please>(大声|响)(一点|一些)"
+
+  - action: volume_down
+    when:
+      global: true
+    sentences:
+      - "<please>[把](音量|声音)调(小|低|轻)[一点|一些|{delta}[格]]"
+      - "<please>(小声|轻)(一点|一些)"
+
+  - action: app_volume_up
+    when:
+      global: true
+    sentences:
+      - "<please>[把]{target}[的][声音|音量][调](大|高|响|加)[一点|一些|{delta}格]"
+      - "<please>[把]{target}[调](大|高|响|加)[一点|一些|{delta}格]"
+
+  - action: app_volume_down
+    when:
+      global: true
+    sentences:
+      - "<please>[把]{target}[的][声音|音量][调](小|低|减|轻)[一点|一些|{delta}格]"
+      - "<please>[把]{target}[调](小|低|减|轻)[一点|一些|{delta}格]"
+
+  - action: media_pause
+    when:
+      global: true
+    sentences:
+      - "<please>(暂停|停一下)[播放|音乐]"
+
+  - action: media_play
+    when:
+      global: true
+    sentences:
+      - "<please>(播放|继续播放|继续放)"
+
+  - action: media_next
+    when:
+      global: true
+    sentences:
+      - "<please>(下一首|下一曲|切歌|换一首)"
+
+  - action: media_previous
+    when:
+      global: true
+    sentences:
+      - "<please>(上一首|上一曲)"
+
+  - action: switch_out
+    when:
+      global: true
+    sentences:
+      - "<please>(切换到|切到|切出到){target}"
+
+  - action: reminder
+    when:
+      global: true
+    sentences:
+      - "<please>{minutes}分钟后提醒我[一下]"
+      - "<please>{minutes}分钟后提醒我{message}"
+
+  - action: cancel_reminder
+    when:
+      global: true
+    sentences:
+      - "<please>(取消|停止|关闭|结束)(提醒|定时提醒|闹钟)"
+
+  - action: schedule_shutdown
+    when:
+      global: true
+    sentences:
+      - "<please>{minutes}分钟后(关机|关闭电脑|关电脑)"
+
+  - action: cancel_shutdown
+    when:
+      global: true
+    sentences:
+      - "<please>(取消|停止|中止|结束)(关机|关闭电脑|定时关机)"
+
+  - action: launch_app
+    when:
+      global: true
+    sentences:
+      - "<please>(打开|启动|开一下|拉起)[那个]{app}"
+
+  - action: activate
+    when:
+      global: true
+    sentences:
+      - "<please>(激活|切换到|切到)[那个]{app}"

@@ -1,0 +1,48 @@
+{
+  "mode": "execute",
+  "asr_backend": "streaming_zipformer",
+  "encoder": "model/streaming-zipformer-bilingual-zh-en/encoder-epoch-99-avg-1.int8.onnx",
+  "decoder": "model/streaming-zipformer-bilingual-zh-en/decoder-epoch-99-avg-1.onnx",
+  "joiner": "model/streaming-zipformer-bilingual-zh-en/joiner-epoch-99-avg-1.int8.onnx",
+  "tokens": "model/streaming-zipformer-bilingual-zh-en/tokens.txt",
+  "bpe_vocab": "model/streaming-zipformer-bilingual-zh-en/bpe.vocab",
+  "hotwords_score": 1.6,
+  "max_active_paths": 6,
+  "num_threads": 2,
+  "discovery": true,
+  "execution_timeout": 2.0,
+  "trace_path": "logs/trace.jsonl",
+  "plugins_dir": "plugins",
+  "audit_path": "logs/pipeline.jsonl",
+  "default_browser": true,
+  "local_profile": true,
+  "adaptive_names": true,
+  "wake_word": {
+    "keywords": ["小助手", "你好助手"],
+    "encoder": "model/kws-zh-en-3m/encoder-epoch-13-avg-2-chunk-16-left-64.int8.onnx",
+    "decoder": "model/kws-zh-en-3m/decoder-epoch-13-avg-2-chunk-16-left-64.onnx",
+    "joiner": "model/kws-zh-en-3m/joiner-epoch-13-avg-2-chunk-16-left-64.int8.onnx",
+    "tokens": "model/kws-zh-en-3m/tokens.txt",
+    "vad_model": "model/vad/silero_vad.onnx",
+    "threshold": 0.25,
+    "keywords_score": 1.5,
+    "min_silence_s": 0.8,
+    "wait_timeout_s": 6.0
+  },
+  "gamepad_ptt": {
+    "enabled": true,
+    "binding": "touchpad",
+    "untethered_fallback_binding": "touchpad",
+    "mode": "hold",
+    "min_hold_ms": 180,
+    "debounce_ms": 25,
+    "bt_mic_bridge": false,
+    "touchpad_tap_hold_ms": 220
+  },
+  "hotkey_ptt": {
+    "enabled": true,
+    "key": "f24",
+    "min_hold_ms": 180,
+    "debounce_ms": 25
+  }
+}

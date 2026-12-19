@@ -1,0 +1,1396 @@
+{
+  "schema_version": 1,
+  "lazy_pinyin_cases": [
+    {
+      "input": "",
+      "expected": []
+    },
+    {
+      "input": "微信",
+      "expected": [
+        "wei",
+        "xin"
+      ]
+    },
+    {
+      "input": "记事本",
+      "expected": [
+        "ji",
+        "shi",
+        "ben"
+      ]
+    },
+    {
+      "input": "塞尔达传说：时之笛",
+      "expected": [
+        "sai",
+        "er",
+        "da",
+        "chuan",
+        "shuo",
+        "：",
+        "shi",
+        "zhi",
+        "di"
+      ]
+    },
+    {
+      "input": "黑神话：悟空",
+      "expected": [
+        "hei",
+        "shen",
+        "hua",
+        "：",
+        "wu",
+        "kong"
+      ]
+    },
+    {
+      "input": "鲁特里一家死了",
+      "expected": [
+        "lu",
+        "te",
+        "li",
+        "yi",
+        "jia",
+        "si",
+        "le"
+      ]
+    },
+    {
+      "input": "路特利一加死了",
+      "expected": [
+        "lu",
+        "te",
+        "li",
+        "yi",
+        "jia",
+        "si",
+        "le"
+      ]
+    },
+    {
+      "input": "十只敌",
+      "expected": [
+        "shi",
+        "zhi",
+        "di"
+      ]
+    },
+    {
+      "input": "十字底",
+      "expected": [
+        "shi",
+        "zi",
+        "di"
+      ]
+    },
+    {
+      "input": "四只敌",
+      "expected": [
+        "si",
+        "zhi",
+        "di"
+      ]
+    },
+    {
+      "input": "绿色旅游女人虚空",
+      "expected": [
+        "lv",
+        "se",
+        "lv",
+        "you",
+        "nv",
+        "ren",
+        "xu",
+        "kong"
+      ]
+    },
+    {
+      "input": "VS Code 2025",
+      "expected": [
+        "VS Code 2025"
+      ]
+    },
+    {
+      "input": "Steam大屏模式",
+      "expected": [
+        "Steam",
+        "da",
+        "ping",
+        "mo",
+        "shi"
+      ]
+    },
+    {
+      "input": "网易云音乐",
+      "expected": [
+        "wang",
+        "yi",
+        "yun",
+        "yin",
+        "yue"
+      ]
+    },
+    {
+      "input": "7-Zip 文件管理器",
+      "expected": [
+        "7-Zip ",
+        "wen",
+        "jian",
+        "guan",
+        "li",
+        "qi"
+      ]
+    },
+    {
+      "input": "下载",
+      "expected": [
+        "xia",
+        "zai"
+      ]
+    },
+    {
+      "input": "乐器",
+      "expected": [
+        "yue",
+        "qi"
+      ]
+    },
+    {
+      "input": "乐谱",
+      "expected": [
+        "yue",
+        "pu"
+      ]
+    },
+    {
+      "input": "乐队",
+      "expected": [
+        "yue",
+        "dui"
+      ]
+    },
+    {
+      "input": "交响乐",
+      "expected": [
+        "jiao",
+        "xiang",
+        "yue"
+      ]
+    },
+    {
+      "input": "会计",
+      "expected": [
+        "kuai",
+        "ji"
+      ]
+    },
+    {
+      "input": "传奇",
+      "expected": [
+        "chuan",
+        "qi"
+      ]
+    },
+    {
+      "input": "传记",
+      "expected": [
+        "zhuan",
+        "ji"
+      ]
+    },
+    {
+      "input": "传说",
+      "expected": [
+        "chuan",
+        "shuo"
+      ]
+    },
+    {
+      "input": "全屏",
+      "expected": [
+        "quan",
+        "ping"
+      ]
+    },
+    {
+      "input": "分屏",
+      "expected": [
+        "fen",
+        "ping"
+      ]
+    },
+    {
+      "input": "加载",
+      "expected": [
+        "jia",
+        "zai"
+      ]
+    },
+    {
+      "input": "卸载",
+      "expected": [
+        "xie",
+        "zai"
+      ]
+    },
+    {
+      "input": "命令行",
+      "expected": [
+        "ming",
+        "ling",
+        "hang"
+      ]
+    },
+    {
+      "input": "和平",
+      "expected": [
+        "he",
+        "ping"
+      ]
+    },
+    {
+      "input": "和弦",
+      "expected": [
+        "he",
+        "xian"
+      ]
+    },
+    {
+      "input": "大屏",
+      "expected": [
+        "da",
+        "ping"
+      ]
+    },
+    {
+      "input": "子弹",
+      "expected": [
+        "zi",
+        "dan"
+      ]
+    },
+    {
+      "input": "导弹",
+      "expected": [
+        "dao",
+        "dan"
+      ]
+    },
+    {
+      "input": "屏幕",
+      "expected": [
+        "ping",
+        "mu"
+      ]
+    },
+    {
+      "input": "弹幕",
+      "expected": [
+        "dan",
+        "mu"
+      ]
+    },
+    {
+      "input": "录屏",
+      "expected": [
+        "lu",
+        "ping"
+      ]
+    },
+    {
+      "input": "截屏",
+      "expected": [
+        "jie",
+        "ping"
+      ]
+    },
+    {
+      "input": "排行",
+      "expected": [
+        "pai",
+        "hang"
+      ]
+    },
+    {
+      "input": "收藏",
+      "expected": [
+        "shou",
+        "cang"
+      ]
+    },
+    {
+      "input": "数独",
+      "expected": [
+        "shu",
+        "du"
+      ]
+    },
+    {
+      "input": "朝代",
+      "expected": [
+        "chao",
+        "dai"
+      ]
+    },
+    {
+      "input": "模型",
+      "expected": [
+        "mo",
+        "xing"
+      ]
+    },
+    {
+      "input": "模式",
+      "expected": [
+        "mo",
+        "shi"
+      ]
+    },
+    {
+      "input": "模拟",
+      "expected": [
+        "mo",
+        "ni"
+      ]
+    },
+    {
+      "input": "模组",
+      "expected": [
+        "mo",
+        "zu"
+      ]
+    },
+    {
+      "input": "炸弹",
+      "expected": [
+        "zha",
+        "dan"
+      ]
+    },
+    {
+      "input": "王朝",
+      "expected": [
+        "wang",
+        "chao"
+      ]
+    },
+    {
+      "input": "缓存",
+      "expected": [
+        "huan",
+        "cun"
+      ]
+    },
+    {
+      "input": "藏宝",
+      "expected": [
+        "cang",
+        "bao"
+      ]
+    },
+    {
+      "input": "行业",
+      "expected": [
+        "hang",
+        "ye"
+      ]
+    },
+    {
+      "input": "觉醒",
+      "expected": [
+        "jue",
+        "xing"
+      ]
+    },
+    {
+      "input": "角色",
+      "expected": [
+        "jue",
+        "se"
+      ]
+    },
+    {
+      "input": "调大",
+      "expected": [
+        "tiao",
+        "da"
+      ]
+    },
+    {
+      "input": "调小",
+      "expected": [
+        "tiao",
+        "xiao"
+      ]
+    },
+    {
+      "input": "调整",
+      "expected": [
+        "tiao",
+        "zheng"
+      ]
+    },
+    {
+      "input": "调节",
+      "expected": [
+        "tiao",
+        "jie"
+      ]
+    },
+    {
+      "input": "调试",
+      "expected": [
+        "tiao",
+        "shi"
+      ]
+    },
+    {
+      "input": "重启",
+      "expected": [
+        "chong",
+        "qi"
+      ]
+    },
+    {
+      "input": "重命名",
+      "expected": [
+        "chong",
+        "ming",
+        "ming"
+      ]
+    },
+    {
+      "input": "重新",
+      "expected": [
+        "chong",
+        "xin"
+      ]
+    },
+    {
+      "input": "重置",
+      "expected": [
+        "chong",
+        "zhi"
+      ]
+    },
+    {
+      "input": "重装",
+      "expected": [
+        "chong",
+        "zhuang"
+      ]
+    },
+    {
+      "input": "银行",
+      "expected": [
+        "yin",
+        "hang"
+      ]
+    },
+    {
+      "input": "长按",
+      "expected": [
+        "chang",
+        "an"
+      ]
+    },
+    {
+      "input": "隐藏",
+      "expected": [
+        "yin",
+        "cang"
+      ]
+    },
+    {
+      "input": "音乐",
+      "expected": [
+        "yin",
+        "yue"
+      ]
+    }
+  ],
+  "name_key_cases": [
+    {
+      "input": "",
+      "expected": ""
+    },
+    {
+      "input": "VS Code",
+      "expected": "vscode"
+    },
+    {
+      "input": "v.s.code",
+      "expected": "vscode"
+    },
+    {
+      "input": "Ｖ．Ｓ．Ｃｏｄｅ",
+      "expected": "vscode"
+    },
+    {
+      "input": "vs-code",
+      "expected": "vscode"
+    },
+    {
+      "input": "vs_code",
+      "expected": "vscode"
+    },
+    {
+      "input": "塞尔达传说·时之笛。",
+      "expected": "塞尔达传说时之笛"
+    },
+    {
+      "input": "黑神话：悟空！",
+      "expected": "黑神话:悟空"
+    },
+    {
+      "input": "7-Zip",
+      "expected": "7zip"
+    },
+    {
+      "input": "  Google Chrome?! ",
+      "expected": "googlechrome"
+    }
+  ],
+  "immediate_app_cases": [
+    {
+      "input": "打开微信",
+      "expected": [
+        "launch_app",
+        "微信"
+      ]
+    },
+    {
+      "input": "呃，帮我打开一下记事本！",
+      "expected": [
+        "launch_app",
+        "记事本"
+      ]
+    },
+    {
+      "input": "启动Steam",
+      "expected": [
+        "launch_app",
+        "Steam"
+      ]
+    },
+    {
+      "input": "运行 Obsidian",
+      "expected": [
+        "launch_app",
+        "Obsidian"
+      ]
+    },
+    {
+      "input": "切换到Chrome",
+      "expected": [
+        "activate",
+        "Chrome"
+      ]
+    },
+    {
+      "input": "激活记事本",
+      "expected": [
+        "activate",
+        "记事本"
+      ]
+    },
+    {
+      "input": "不要打开微信",
+      "expected": null
+    },
+    {
+      "input": "别打开记事本",
+      "expected": null
+    },
+    {
+      "input": "打开微信然后关闭",
+      "expected": null
+    },
+    {
+      "input": "打开记事本最大化",
+      "expected": null
+    },
+    {
+      "input": "打开微信，关闭浏览器",
+      "expected": null
+    },
+    {
+      "input": "明天打开微信",
+      "expected": null
+    },
+    {
+      "input": "帮我卸载微信",
+      "expected": null
+    },
+    {
+      "input": "打开delete工具",
+      "expected": null
+    },
+    {
+      "input": "音量调大三格",
+      "expected": null
+    },
+    {
+      "input": "打开",
+      "expected": null
+    }
+  ],
+  "catalog": [
+    {
+      "key": "oot",
+      "name": "塞尔达传说：时之笛",
+      "argv": [
+        "C:\\Games\\soh\\soh.exe"
+      ],
+      "aliases": [
+        "Ocarina of Time"
+      ],
+      "source": "steam",
+      "identity_hint": "steam:oot",
+      "personal_aliases": [
+        "十只敌"
+      ]
+    },
+    {
+      "key": "wukong",
+      "name": "黑神话：悟空",
+      "argv": [
+        "F:\\Steam\\steam.exe",
+        "-applaunch",
+        "2358720"
+      ],
+      "aliases": [
+        "黑神话悟空",
+        "黑神话"
+      ],
+      "source": "steam",
+      "identity_hint": "steam:2358720",
+      "personal_aliases": []
+    },
+    {
+      "key": "roottrees",
+      "name": "The Roottrees are Dead",
+      "argv": [
+        "F:\\Steam\\steam.exe",
+        "-applaunch",
+        "2754380"
+      ],
+      "aliases": [],
+      "source": "steam",
+      "identity_hint": "steam:2754380",
+      "personal_aliases": [
+        "路特利一加死了"
+      ]
+    },
+    {
+      "key": "notepad",
+      "name": "记事本",
+      "argv": [
+        "C:\\Windows\\System32\\notepad.exe"
+      ],
+      "aliases": [
+        "Notepad"
+      ],
+      "source": "system",
+      "identity_hint": "",
+      "personal_aliases": []
+    },
+    {
+      "key": "wechat",
+      "name": "微信",
+      "argv": [
+        "C:\\Program Files\\Tencent\\WeChat\\WeChat.exe"
+      ],
+      "aliases": [
+        "WeChat"
+      ],
+      "source": "shortcut",
+      "identity_hint": "",
+      "personal_aliases": []
+    },
+    {
+      "key": "vscode",
+      "name": "Visual Studio Code",
+      "argv": [
+        "C:\\Users\\demo\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+      ],
+      "aliases": [
+        "VS Code"
+      ],
+      "source": "shortcut",
+      "identity_hint": "",
+      "personal_aliases": []
+    },
+    {
+      "key": "obsidian",
+      "name": "Obsidian",
+      "argv": [
+        "C:\\Users\\demo\\AppData\\Local\\Obsidian\\Obsidian.exe"
+      ],
+      "aliases": [],
+      "source": "shortcut",
+      "identity_hint": "",
+      "personal_aliases": []
+    },
+    {
+      "key": "cloudmusic",
+      "name": "网易云音乐",
+      "argv": [
+        "C:\\Program Files (x86)\\Netease\\CloudMusic\\cloudmusic.exe"
+      ],
+      "aliases": [
+        "云音乐"
+      ],
+      "source": "shortcut",
+      "identity_hint": "",
+      "personal_aliases": []
+    },
+    {
+      "key": "blender",
+      "name": "Blender 4.2 (x64)",
+      "argv": [
+        "C:\\Program Files\\Blender Foundation\\Blender 4.2\\blender.exe"
+      ],
+      "aliases": [],
+      "source": "shortcut",
+      "identity_hint": "",
+      "personal_aliases": []
+    },
+    {
+      "key": "chrome",
+      "name": "Google Chrome",
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      ],
+      "aliases": [
+        "浏览器",
+        "谷歌浏览器"
+      ],
+      "source": "browser",
+      "identity_hint": "",
+      "personal_aliases": []
+    }
+  ],
+  "lookup_cases": [
+    {
+      "query": "",
+      "limit": 4,
+      "matches": []
+    },
+    {
+      "query": "微信",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "0d87885583661acb20dcaf80e9345870c51aa1298779f4ed0fbc5797e9a8b5f8",
+          "key": "wechat",
+          "name": "微信",
+          "score": 100.0,
+          "exact": true,
+          "matched": "微信",
+          "basis": "name",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "微新",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "0d87885583661acb20dcaf80e9345870c51aa1298779f4ed0fbc5797e9a8b5f8",
+          "key": "wechat",
+          "name": "微信",
+          "score": 99.0,
+          "exact": false,
+          "matched": "微信",
+          "basis": "pinyin_hint",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "记事本",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "40416aea27eadb280b2316f5d87c5c18be6393f0fe3c8c0bd8c7ec02a105c2c3",
+          "key": "notepad",
+          "name": "记事本",
+          "score": 100.0,
+          "exact": true,
+          "matched": "记事本",
+          "basis": "name",
+          "source": "system"
+        }
+      ]
+    },
+    {
+      "query": "计事本",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "40416aea27eadb280b2316f5d87c5c18be6393f0fe3c8c0bd8c7ec02a105c2c3",
+          "key": "notepad",
+          "name": "记事本",
+          "score": 99.0,
+          "exact": false,
+          "matched": "记事本",
+          "basis": "pinyin_hint",
+          "source": "system"
+        }
+      ]
+    },
+    {
+      "query": "v.s.code",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "332b803d5b8a8e2d784ac2636d99bbbb1df2c66d5761c2295e4135ce9c35deac",
+          "key": "vscode",
+          "name": "Visual Studio Code",
+          "score": 100.0,
+          "exact": true,
+          "matched": "VS Code",
+          "basis": "alias",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "Ｖ．Ｓ．Ｃｏｄｅ",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "332b803d5b8a8e2d784ac2636d99bbbb1df2c66d5761c2295e4135ce9c35deac",
+          "key": "vscode",
+          "name": "Visual Studio Code",
+          "score": 100.0,
+          "exact": true,
+          "matched": "VS Code",
+          "basis": "alias",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "vs-code",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "332b803d5b8a8e2d784ac2636d99bbbb1df2c66d5761c2295e4135ce9c35deac",
+          "key": "vscode",
+          "name": "Visual Studio Code",
+          "score": 100.0,
+          "exact": true,
+          "matched": "VS Code",
+          "basis": "alias",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "VSC",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "332b803d5b8a8e2d784ac2636d99bbbb1df2c66d5761c2295e4135ce9c35deac",
+          "key": "vscode",
+          "name": "Visual Studio Code",
+          "score": 100.0,
+          "exact": false,
+          "matched": "VSC",
+          "basis": "initials_hint",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "Code",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "332b803d5b8a8e2d784ac2636d99bbbb1df2c66d5761c2295e4135ce9c35deac",
+          "key": "vscode",
+          "name": "Visual Studio Code",
+          "score": 100.0,
+          "exact": false,
+          "matched": "Code",
+          "basis": "filename_hint",
+          "source": "shortcut"
+        },
+        {
+          "identity": "3c533eea995c5db5470daeeb1274414495f1b679712528372c5700cd6db2e3d8",
+          "key": "chrome",
+          "name": "Google Chrome",
+          "score": 60.0,
+          "exact": false,
+          "matched": "chrome",
+          "basis": "filename_hint",
+          "source": "browser"
+        }
+      ]
+    },
+    {
+      "query": "Obsidian",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "709290cbfe70bd1b2ba9c3acb358804cfc3c853cf8b0041e93cfb43428c50e7c",
+          "key": "obsidian",
+          "name": "Obsidian",
+          "score": 100.0,
+          "exact": true,
+          "matched": "Obsidian",
+          "basis": "name",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "Obsidan",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "709290cbfe70bd1b2ba9c3acb358804cfc3c853cf8b0041e93cfb43428c50e7c",
+          "key": "obsidian",
+          "name": "Obsidian",
+          "score": 93.33333333333333,
+          "exact": false,
+          "matched": "Obsidian",
+          "basis": "name",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "时之笛",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "96cc5d9db1f7c8e786aee17eca9e6f8e48a76026b76faaa9273f0d51e78f7305",
+          "key": "oot",
+          "name": "塞尔达传说：时之笛",
+          "score": 100.0,
+          "exact": true,
+          "matched": "十只敌",
+          "basis": "personal_alias",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "十只敌",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "96cc5d9db1f7c8e786aee17eca9e6f8e48a76026b76faaa9273f0d51e78f7305",
+          "key": "oot",
+          "name": "塞尔达传说：时之笛",
+          "score": 100.0,
+          "exact": true,
+          "matched": "十只敌",
+          "basis": "personal_alias",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "十字底",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "96cc5d9db1f7c8e786aee17eca9e6f8e48a76026b76faaa9273f0d51e78f7305",
+          "key": "oot",
+          "name": "塞尔达传说：时之笛",
+          "score": 93.33333333333333,
+          "exact": false,
+          "matched": "十只敌",
+          "basis": "pinyin_hint",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "四只敌",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "96cc5d9db1f7c8e786aee17eca9e6f8e48a76026b76faaa9273f0d51e78f7305",
+          "key": "oot",
+          "name": "塞尔达传说：时之笛",
+          "score": 93.33333333333333,
+          "exact": false,
+          "matched": "十只敌",
+          "basis": "pinyin_hint",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "soh",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "96cc5d9db1f7c8e786aee17eca9e6f8e48a76026b76faaa9273f0d51e78f7305",
+          "key": "oot",
+          "name": "塞尔达传说：时之笛",
+          "score": 100.0,
+          "exact": false,
+          "matched": "soh",
+          "basis": "filename_hint",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "黑神话",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "63f6b0f11e69adc8da23eeae448b223fe8dc2f5ea42e43b2370b32e19d0946ea",
+          "key": "wukong",
+          "name": "黑神话：悟空",
+          "score": 100.0,
+          "exact": true,
+          "matched": "黑神话",
+          "basis": "alias",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "黑森化悟空",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "63f6b0f11e69adc8da23eeae448b223fe8dc2f5ea42e43b2370b32e19d0946ea",
+          "key": "wukong",
+          "name": "黑神话：悟空",
+          "score": 96.7741935483871,
+          "exact": false,
+          "matched": "黑神话悟空",
+          "basis": "pinyin_hint",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "鲁特里一家死了",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "8b94ace9f49fe3fb9f9b33e90b2d3fbae29ffc0ccd33f55c74fb633822979e2b",
+          "key": "roottrees",
+          "name": "The Roottrees are Dead",
+          "score": 100.0,
+          "exact": true,
+          "matched": "路特利一加死了",
+          "basis": "personal_alias",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "路特利一加死了",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "8b94ace9f49fe3fb9f9b33e90b2d3fbae29ffc0ccd33f55c74fb633822979e2b",
+          "key": "roottrees",
+          "name": "The Roottrees are Dead",
+          "score": 100.0,
+          "exact": true,
+          "matched": "路特利一加死了",
+          "basis": "personal_alias",
+          "source": "steam"
+        }
+      ]
+    },
+    {
+      "query": "网易云音乐",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "8411fd3230ceabb077ff634e38df8796fc1886fab107200bbf0f08e2b38e449e",
+          "key": "cloudmusic",
+          "name": "网易云音乐",
+          "score": 100.0,
+          "exact": true,
+          "matched": "网易云音乐",
+          "basis": "name",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "王一云音乐",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "8411fd3230ceabb077ff634e38df8796fc1886fab107200bbf0f08e2b38e449e",
+          "key": "cloudmusic",
+          "name": "网易云音乐",
+          "score": 99.0,
+          "exact": false,
+          "matched": "网易云音乐",
+          "basis": "pinyin_hint",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "Blender",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "40868cae45cbe89a905839c2201a20414d71679361df4de11e43414dfed8b016",
+          "key": "blender",
+          "name": "Blender 4.2 (x64)",
+          "score": 100.0,
+          "exact": false,
+          "matched": "blender",
+          "basis": "filename_hint",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "浏览器",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "3c533eea995c5db5470daeeb1274414495f1b679712528372c5700cd6db2e3d8",
+          "key": "chrome",
+          "name": "Google Chrome",
+          "score": 100.0,
+          "exact": true,
+          "matched": "浏览器",
+          "basis": "alias",
+          "source": "browser"
+        }
+      ]
+    },
+    {
+      "query": "Chrome",
+      "limit": 4,
+      "matches": [
+        {
+          "identity": "3c533eea995c5db5470daeeb1274414495f1b679712528372c5700cd6db2e3d8",
+          "key": "chrome",
+          "name": "Google Chrome",
+          "score": 100.0,
+          "exact": false,
+          "matched": "chrome",
+          "basis": "filename_hint",
+          "source": "browser"
+        },
+        {
+          "identity": "332b803d5b8a8e2d784ac2636d99bbbb1df2c66d5761c2295e4135ce9c35deac",
+          "key": "vscode",
+          "name": "Visual Studio Code",
+          "score": 60.0,
+          "exact": false,
+          "matched": "Code",
+          "basis": "filename_hint",
+          "source": "shortcut"
+        }
+      ]
+    },
+    {
+      "query": "完全不存在的软件xyz",
+      "limit": 4,
+      "matches": []
+    }
+  ],
+  "retrieve_cases": [
+    {
+      "query": "",
+      "limit": 4,
+      "candidates": []
+    },
+    {
+      "query": "微信",
+      "limit": 4,
+      "candidates": [
+        {
+          "key": "wechat",
+          "name": "微信",
+          "score": 100.0,
+          "source": "shortcut",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "query": "记事本",
+      "limit": 4,
+      "candidates": [
+        {
+          "key": "notepad",
+          "name": "记事本",
+          "score": 100.0,
+          "source": "system",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "query": "VS Code",
+      "limit": 4,
+      "candidates": [
+        {
+          "key": "vscode",
+          "name": "Visual Studio Code",
+          "score": 100.0,
+          "source": "shortcut",
+          "exact": true
+        },
+        {
+          "key": "chrome",
+          "name": "Google Chrome",
+          "score": 40.0,
+          "source": "browser",
+          "exact": false
+        },
+        {
+          "key": "notepad",
+          "name": "记事本",
+          "score": 28.57142857142857,
+          "source": "system",
+          "exact": false
+        },
+        {
+          "key": "roottrees",
+          "name": "The Roottrees are Dead",
+          "score": 27.586206896551722,
+          "source": "steam",
+          "exact": false
+        }
+      ]
+    },
+    {
+      "query": "Obsidan",
+      "limit": 4,
+      "candidates": [
+        {
+          "key": "obsidian",
+          "name": "Obsidian",
+          "score": 93.33333333333333,
+          "source": "shortcut",
+          "exact": false
+        },
+        {
+          "key": "notepad",
+          "name": "记事本",
+          "score": 28.57142857142857,
+          "source": "system",
+          "exact": false
+        },
+        {
+          "key": "vscode",
+          "name": "Visual Studio Code",
+          "score": 28.57142857142857,
+          "source": "shortcut",
+          "exact": false
+        },
+        {
+          "key": "roottrees",
+          "name": "The Roottrees are Dead",
+          "score": 27.586206896551722,
+          "source": "steam",
+          "exact": false
+        }
+      ]
+    },
+    {
+      "query": "黑神话",
+      "limit": 4,
+      "candidates": [
+        {
+          "key": "wukong",
+          "name": "黑神话：悟空",
+          "score": 100.0,
+          "source": "steam",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "query": "浏览器",
+      "limit": 4,
+      "candidates": [
+        {
+          "key": "chrome",
+          "name": "Google Chrome",
+          "score": 100.0,
+          "source": "browser",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "query": "notepad",
+      "limit": 4,
+      "candidates": [
+        {
+          "key": "notepad",
+          "name": "记事本",
+          "score": 100.0,
+          "source": "system",
+          "exact": true
+        },
+        {
+          "key": "oot",
+          "name": "塞尔达传说：时之笛",
+          "score": 36.36363636363637,
+          "source": "steam",
+          "exact": false
+        },
+        {
+          "key": "roottrees",
+          "name": "The Roottrees are Dead",
+          "score": 34.48275862068966,
+          "source": "steam",
+          "exact": false
+        },
+        {
+          "key": "wechat",
+          "name": "微信",
+          "score": 30.76923076923077,
+          "source": "shortcut",
+          "exact": false
+        }
+      ]
+    },
+    {
+      "query": "不存在的软件",
+      "limit": 4,
+      "candidates": []
+    }
+  ],
+  "app_query_cases": [
+    {
+      "input": "打开微信",
+      "expected": "微信"
+    },
+    {
+      "input": "呃，帮我打开一下记事本！",
+      "expected": "记事本"
+    },
+    {
+      "input": "切换到浏览器",
+      "expected": "浏览器"
+    },
+    {
+      "input": "微信",
+      "expected": "微信"
+    },
+    {
+      "input": "音量调大三格",
+      "expected": "音量调大三格"
+    }
+  ]
+}

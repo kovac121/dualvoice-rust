@@ -1,0 +1,48 @@
+schema_version: 1
+cases:
+  - name: 音量调大三格
+    utterance: 帮我把声音调大三格
+    context: {}
+    expect:
+      plugin: core_system
+      action: volume_up
+      slots: { delta: 3 }
+      confirm: false
+
+  - name: 音量调小默认一格
+    utterance: 声音调小一点
+    context: {}
+    expect:
+      plugin: core_system
+      action: volume_down
+      slots: { delta: 1 }
+
+  - name: 切歌映射到下一首
+    utterance: 帮我切歌
+    context: {}
+    expect:
+      plugin: core_system
+      action: media_next
+
+  - name: 暂停播放
+    utterance: 暂停
+    context: {}
+    expect:
+      plugin: core_system
+      action: media_pause
+
+  - name: 打开桌面应用或Steam游戏
+    utterance: 打开黑神话悟空
+    context: {}
+    expect:
+      plugin: core_system
+      action: launch_app
+      slots: { app: 黑神话悟空 }
+
+  - name: 切换窗口
+    utterance: 切到记事本
+    context: {}
+    expect:
+      plugin: core_system
+      action: activate
+      slots: { app: 记事本 }

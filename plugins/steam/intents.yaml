@@ -1,0 +1,59 @@
+schema_version: 1
+rules:
+  please: "[请|帮我|麻烦]"
+intents:
+  - action: open_big_picture
+    when:
+      tags_all: ["steam:installed"]
+      tags_none: ["steam:big_picture", "steam:in_game"]
+    sentences:
+      - "<please>(打开|进入|切换到|启动)[steam|蒸汽](大屏[模式]|手柄模式)"
+
+  - action: exit_big_picture
+    when:
+      tags_all: ["steam:big_picture"]
+    sentences:
+      - "<please>(退出|关闭|结束)(大屏[模式]|steam大屏|手柄模式)"
+
+  - action: launch_game
+    when:
+      tags_all: ["steam:installed"]
+      tags_none: ["steam:in_game"]
+    sentences:
+      - "<please>(玩[一下]|打开游戏|启动游戏){app}"
+
+  - action: screenshot
+    when:
+      tags_all: ["steam:in_game"]
+    sentences:
+      - "<please>(截个图|截图|截屏|拍一张|保存画面)"
+
+  - action: return_to_game
+    when:
+      tags_all: ["steam:in_game"]
+    sentences:
+      - "<please>(回游戏|回到游戏|返回游戏|切回游戏)"
+
+  - action: close_game
+    when:
+      tags_all: ["steam:in_game"]
+    sentences:
+      - "<please>(关闭|退出|关掉|结束)[当前]游戏"
+
+  - action: close_game
+    when:
+      tags_all: ["steam:in_game"]
+    sentences:
+      - "<please>(关闭|退出|关掉|结束){game}"
+
+  - action: nav_back
+    when:
+      tags_all: ["steam:big_picture"]
+    sentences:
+      - "<please>(返回|上一页|退回)"
+
+  - action: nav_confirm
+    when:
+      tags_all: ["steam:big_picture"]
+    sentences:
+      - "<please>(确定|进入选中)"

@@ -1,0 +1,31 @@
+# Cargo / Rust build outputs
+/rust/target/
+/rust/dist/
+/target/
+
+# Runtime model weights (provided in GitHub Release assets or copied locally)
+/model/
+/models/
+*.onnx
+*.gguf
+
+# Local runtime/user data
+/logs/
+*.log
+/configs/execute.developer.json
+/index/app_index.json
+/index/user_overrides.yaml
+metrics.jsonl
+
+# Python helpers / caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

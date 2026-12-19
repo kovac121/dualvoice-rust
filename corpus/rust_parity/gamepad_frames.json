@@ -1,0 +1,904 @@
+{
+  "schema_version": 1,
+  "binding_cases": [
+    {
+      "input": null,
+      "parsed": [
+        "mute"
+      ],
+      "canonical": "mute",
+      "formatted": "Mute 静音键"
+    },
+    {
+      "input": "",
+      "parsed": [
+        "mute"
+      ],
+      "canonical": "mute",
+      "formatted": "Mute 静音键"
+    },
+    {
+      "input": "mute",
+      "parsed": [
+        "mute"
+      ],
+      "canonical": "mute",
+      "formatted": "Mute 静音键"
+    },
+    {
+      "input": "mic_mute",
+      "parsed": [
+        "mute"
+      ],
+      "canonical": "mute",
+      "formatted": "Mute 静音键"
+    },
+    {
+      "input": "LB + RB",
+      "parsed": [
+        "l1",
+        "r1"
+      ],
+      "canonical": "l1+r1",
+      "formatted": "L1 + R1"
+    },
+    {
+      "input": "share+start",
+      "parsed": [
+        "create",
+        "options"
+      ],
+      "canonical": "create+options",
+      "formatted": "Create + Options"
+    },
+    {
+      "input": "l1 + touchpad",
+      "parsed": [
+        "l1",
+        "touchpad"
+      ],
+      "canonical": "l1+touchpad",
+      "formatted": "L1 + 触控板"
+    },
+    {
+      "input": "L1 + lb + TP",
+      "parsed": [
+        "l1",
+        "touchpad"
+      ],
+      "canonical": "l1+touchpad",
+      "formatted": "L1 + 触控板"
+    },
+    {
+      "input": "paddle_left",
+      "parsed": [
+        "paddle_left"
+      ],
+      "canonical": "paddle_left",
+      "formatted": "左背键"
+    },
+    {
+      "input": "fn-right",
+      "parsed": [
+        "fn_right"
+      ],
+      "canonical": "fn_right",
+      "formatted": "右 Fn"
+    },
+    {
+      "input": "up+down",
+      "parsed": [
+        "dpad_up",
+        "dpad_down"
+      ],
+      "canonical": "dpad_up+dpad_down",
+      "formatted": "方向上 + 方向下"
+    }
+  ],
+  "binding_invalid_inputs": [
+    "unknown_btn",
+    "l1+bogus",
+    "home"
+  ],
+  "untethered_cases": [
+    {
+      "binding": "mute",
+      "untethered_running": false,
+      "untethered_fallback": "touchpad",
+      "effective": [
+        "mute"
+      ],
+      "avoided_mute": false
+    },
+    {
+      "binding": "mute",
+      "untethered_running": true,
+      "untethered_fallback": "touchpad",
+      "effective": [
+        "touchpad"
+      ],
+      "avoided_mute": true
+    },
+    {
+      "binding": "l1+mute",
+      "untethered_running": true,
+      "untethered_fallback": "touchpad",
+      "effective": [
+        "touchpad"
+      ],
+      "avoided_mute": true
+    },
+    {
+      "binding": "mute",
+      "untethered_running": true,
+      "untethered_fallback": "l1+touchpad",
+      "effective": [
+        "l1",
+        "touchpad"
+      ],
+      "avoided_mute": true
+    },
+    {
+      "binding": "mute",
+      "untethered_running": true,
+      "untethered_fallback": "mute",
+      "effective": [
+        "touchpad"
+      ],
+      "avoided_mute": true
+    },
+    {
+      "binding": "mute",
+      "untethered_running": true,
+      "untethered_fallback": "invalid_btn",
+      "effective": [
+        "touchpad"
+      ],
+      "avoided_mute": true
+    },
+    {
+      "binding": "touchpad",
+      "untethered_running": true,
+      "untethered_fallback": "touchpad",
+      "effective": [
+        "touchpad"
+      ],
+      "avoided_mute": false
+    },
+    {
+      "binding": "l1+r1",
+      "untethered_running": true,
+      "untethered_fallback": "touchpad",
+      "effective": [
+        "l1",
+        "r1"
+      ],
+      "avoided_mute": false
+    }
+  ],
+  "report_cases": [
+    {
+      "name": "bt_0x31_idle",
+      "hex": "319180808080000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008d016e8",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 8,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": []
+      }
+    },
+    {
+      "name": "bt_0x31_mute",
+      "hex": "3191808080800000000800040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000397daa71",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 8,
+        "buttons1": 0,
+        "buttons2": 4,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "mute"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_combo_dpad_up_square_l1_r1",
+      "hex": "31918080808000000010030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d21d41d",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 16,
+        "buttons1": 3,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "l1",
+          "r1",
+          "square",
+          "dpad_up"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_edge_fn_paddles",
+      "hex": "3191808080800000000800f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000251a3f83",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 8,
+        "buttons1": 0,
+        "buttons2": 240,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "fn_left",
+          "fn_right",
+          "paddle_left",
+          "paddle_right"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_bad_crc",
+      "hex": "3191808080800000000800040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d6c307af",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": false,
+      "expected": null
+    },
+    {
+      "name": "bt_0x31_bad_crc_verify_off",
+      "hex": "3191808080800000000800040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d6c307af",
+      "verify_crc": false,
+      "is_bluetooth": null,
+      "crc_valid": false,
+      "expected": {
+        "buttons0": 8,
+        "buttons1": 0,
+        "buttons2": 4,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "mute"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_audio_mic_frame_ignored",
+      "hex": "31928080808000000008000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a9f8fb2",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": null
+    },
+    {
+      "name": "usb_0x01_mute_l3_r3",
+      "hex": "010000000000000008c0040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": false,
+      "expected": {
+        "buttons0": 8,
+        "buttons1": 192,
+        "buttons2": 4,
+        "report_id": 1,
+        "transport": "usb_0x01",
+        "pressed": [
+          "mute",
+          "l3",
+          "r3"
+        ]
+      }
+    },
+    {
+      "name": "bt_basic_0x01_10b",
+      "hex": "01808080800803020000",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": false,
+      "expected": {
+        "buttons0": 8,
+        "buttons1": 3,
+        "buttons2": 2,
+        "report_id": 1,
+        "transport": "bt_0x01",
+        "pressed": [
+          "touchpad",
+          "l1",
+          "r1"
+        ]
+      }
+    },
+    {
+      "name": "bt_basic_0x01_padded_78b",
+      "hex": "017f7e7f8108033e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": false,
+      "expected": {
+        "buttons0": 8,
+        "buttons1": 3,
+        "buttons2": 2,
+        "report_id": 1,
+        "transport": "bt_0x01",
+        "pressed": [
+          "touchpad",
+          "l1",
+          "r1"
+        ]
+      }
+    },
+    {
+      "name": "short_frame_9b",
+      "hex": "010101010101010101",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": false,
+      "expected": null
+    },
+    {
+      "name": "unknown_report_id_0x02",
+      "hex": "02020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": false,
+      "expected": null
+    },
+    {
+      "name": "bt_0x31_dpad_0",
+      "hex": "3191808080800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000be526234",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 0,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "dpad_up"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_dpad_1",
+      "hex": "3191808080800000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000580088b4",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 1,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "dpad_up",
+          "dpad_right"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_dpad_2",
+      "hex": "319180808080000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000033f1c7ee",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 2,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "dpad_right"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_dpad_3",
+      "hex": "3191808080800000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d5a32d6e",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 3,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "dpad_down",
+          "dpad_right"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_dpad_4",
+      "hex": "3191808080800000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e513585a",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 4,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "dpad_down"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_dpad_5",
+      "hex": "31918080808000000005000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000341b2da",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 5,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "dpad_down",
+          "dpad_left"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_dpad_6",
+      "hex": "319180808080000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000068b0fd80",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 6,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "dpad_left"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_dpad_7",
+      "hex": "31918080808000000007000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008ee21700",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 7,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": [
+          "dpad_up",
+          "dpad_left"
+        ]
+      }
+    },
+    {
+      "name": "bt_0x31_dpad_8",
+      "hex": "319180808080000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008d016e8",
+      "verify_crc": true,
+      "is_bluetooth": null,
+      "crc_valid": true,
+      "expected": {
+        "buttons0": 8,
+        "buttons1": 0,
+        "buttons2": 0,
+        "report_id": 49,
+        "transport": "bt_0x31",
+        "pressed": []
+      }
+    }
+  ],
+  "ptt_traces": [
+    {
+      "mode": "hold",
+      "debounce_ms": 25.0,
+      "min_hold_ms": 180.0,
+      "steps": [
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 1.0,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 1.015,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 1.02,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 2.0,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 2.03,
+          "events": [
+            "ptt_start"
+          ],
+          "active": true
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 2.1,
+          "events": [],
+          "active": true
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 2.13,
+          "events": [
+            "ptt_cancel"
+          ],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 3.0,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 3.03,
+          "events": [
+            "ptt_start"
+          ],
+          "active": true
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 3.4,
+          "events": [],
+          "active": true
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 3.43,
+          "events": [
+            "ptt_submit"
+          ],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 4.0,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 4.03,
+          "events": [
+            "ptt_start"
+          ],
+          "active": true
+        },
+        {
+          "op": "reset",
+          "events": [
+            "ptt_cancel"
+          ],
+          "active": false
+        },
+        {
+          "op": "reset",
+          "events": [],
+          "active": false
+        }
+      ]
+    },
+    {
+      "mode": "toggle",
+      "debounce_ms": 20.0,
+      "min_hold_ms": 180.0,
+      "steps": [
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 0.0,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 0.025,
+          "events": [
+            "ptt_start"
+          ],
+          "active": true
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 0.05,
+          "events": [],
+          "active": true
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 0.08,
+          "events": [],
+          "active": true
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 1.0,
+          "events": [],
+          "active": true
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 1.025,
+          "events": [
+            "ptt_submit"
+          ],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 1.05,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 1.08,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 2.0,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 2.025,
+          "events": [
+            "ptt_start"
+          ],
+          "active": true
+        },
+        {
+          "op": "sync_external_inactive",
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 2.05,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": false,
+          "now": 2.08,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 2.5,
+          "events": [],
+          "active": false
+        },
+        {
+          "op": "update",
+          "pressed": true,
+          "now": 2.525,
+          "events": [
+            "ptt_start"
+          ],
+          "active": true
+        }
+      ]
+    }
+  ],
+  "nav_trace": {
+    "cooldown_ms": 160.0,
+    "steps": [
+      {
+        "op": "update",
+        "b0": 4,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.0,
+        "excluded": [],
+        "suppressed": false,
+        "events": []
+      },
+      {
+        "op": "set_active",
+        "active": true,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 4,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.1,
+        "excluded": [],
+        "suppressed": false,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 8,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.15,
+        "excluded": [],
+        "suppressed": false,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 4,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.2,
+        "excluded": [],
+        "suppressed": false,
+        "events": [
+          "down"
+        ]
+      },
+      {
+        "op": "update",
+        "b0": 8,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.25,
+        "excluded": [],
+        "suppressed": false,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 4,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.3,
+        "excluded": [],
+        "suppressed": false,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 8,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.35,
+        "excluded": [],
+        "suppressed": false,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 4,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.4,
+        "excluded": [],
+        "suppressed": false,
+        "events": [
+          "down"
+        ]
+      },
+      {
+        "op": "update",
+        "b0": 40,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.5,
+        "excluded": [],
+        "suppressed": false,
+        "events": [
+          "confirm"
+        ]
+      },
+      {
+        "op": "update",
+        "b0": 24,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.6,
+        "excluded": [
+          "square"
+        ],
+        "suppressed": false,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 72,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.7,
+        "excluded": [],
+        "suppressed": true,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 8,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.75,
+        "excluded": [],
+        "suppressed": false,
+        "events": []
+      },
+      {
+        "op": "update",
+        "b0": 24,
+        "b1": 0,
+        "b2": 0,
+        "now": 0.8,
+        "excluded": [],
+        "suppressed": false,
+        "events": [
+          "remember"
+        ]
+      }
+    ]
+  }
+}
